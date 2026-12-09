@@ -20,8 +20,15 @@ html,body{overflow-x:hidden}
 h1{font:400 clamp(44px,13vw,96px)/.95 Anton,sans-serif;letter-spacing:1px;margin-top:6px;
 background:linear-gradient(180deg,#ffe29a,#d89a2b);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:#cdb99a;font-size:17px;margin-top:8px}
-.player{max-width:720px;margin:26px auto 0;border-radius:16px;overflow:hidden;border:1px solid #4a3725;background:#000}
-.player iframe{display:block;width:100%;height:240px;border:0}
+/* Reproductor recortado: sin el logo de abajo; capas invisibles tapan portada, título y liga.
+   Solo quedan el botón de play y la barra de avance. */
+.player{position:relative;max-width:520px;height:192px;margin:26px auto 0;border-radius:16px;overflow:hidden;border:1px solid #4a3725;background:#1e2a5e}
+.player .in{position:absolute;left:0;top:0;width:520px;height:192px;transform-origin:0 0}
+.player iframe{display:block;width:520px;height:240px;border:0}
+.player .tapa{position:absolute;z-index:2}
+.player .t-arriba{left:0;right:0;top:0;height:110px}
+.player .t-izq{left:0;top:0;bottom:0;width:176px}
+.player .t-abajo{left:0;right:0;top:176px;bottom:0}
 .letra{max-width:560px;margin:30px auto 0;text-align:left;background:#1c140d;border:1px solid #3a2b1d;border-radius:16px;padding:6px 20px}
 summary{cursor:pointer;font-weight:700;padding:12px 0;color:#e0b04f;list-style:none}
 summary::-webkit-details-marker{display:none}
@@ -71,8 +78,19 @@ footer{margin-top:30px;color:#8c7a62;font-size:13px}
 <p class="sub">Corrido tumbado · Dedicado al Memo, ingeniero de producto</p>
 
 <div class="player">
-  <iframe src="https://suno.com/embed/7514acd1-3b28-4b3a-9dea-166ca73faecd" title="El Capibara" allow="autoplay; encrypted-media" loading="lazy"></iframe>
+  <div class="in">
+    <iframe src="https://suno.com/embed/7514acd1-3b28-4b3a-9dea-166ca73faecd" title="El Capibara" allow="autoplay; encrypted-media" loading="lazy"></iframe>
+    <div class="tapa t-arriba"></div><div class="tapa t-izq"></div><div class="tapa t-abajo"></div>
+  </div>
 </div>
+<script>
+  // El reproductor siempre se acomoda como a 520 px; en pantallas más chicas se reduce completo
+  (function () {
+    var p = document.querySelector('.player'), i = p.querySelector('.in');
+    function ajustar() { var s = Math.min(1, p.clientWidth / 520); i.style.transform = 'scale(' + s + ')'; p.style.height = (192 * s) + 'px'; }
+    ajustar(); window.addEventListener('resize', ajustar);
+  })();
+</script>
 
 <details class="letra">
 <summary>📜 Ver la letra ▾</summary>
