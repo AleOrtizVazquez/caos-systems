@@ -85,6 +85,8 @@ h2{font:600 clamp(26px,6.5vw,34px) Fraunces,serif;margin:56px 0 8px}
 .final{margin-top:56px;background:var(--tinta);color:#fff;border-radius:26px;padding:34px 22px}
 .final h2{margin:0 0 8px;color:#fff}
 .final p{opacity:.85;margin-bottom:20px}
+.final .numeros{margin:18px 0 0;font-weight:700;font-size:17px;opacity:1}
+.final .numeros a{color:#fff;text-decoration:none;border-bottom:2px solid var(--cempa)}
 footer{margin-top:30px;color:var(--suave);font-size:13px}
 /* boton flotante */
 .flota{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:10;white-space:nowrap}
@@ -192,6 +194,7 @@ footer{margin-top:30px;color:var(--suave);font-size:13px}
     <h2>Regálale algo que nunca va a olvidar</h2>
     <p>Desde $100. Escríbeme y te la tengo en 48 horas.</p>
     <a class="btn btn-wa js-wa" data-msg="¡Hola! Quiero una canción personalizada 🎶" href="#">Pide la tuya por WhatsApp</a>
+    <p class="numeros">📱 <a href="https://wa.me/525611962338" target="_blank" rel="noopener">56 1196 2338</a> · <a href="https://wa.me/525564740402" target="_blank" rel="noopener">55 6474 0402</a></p>
   </section>
 
   <footer>Canciones con Historia · Hechas con cariño 💛</footer>
@@ -201,7 +204,7 @@ footer{margin-top:30px;color:var(--suave);font-size:13px}
 
 <script>
   // ⬇️ CAMBIA AQUÍ TU NÚMERO DE WHATSAPP: 52 + 10 dígitos, sin espacios ni signos
-  var WHATSAPP = "52XXXXXXXXXX";
+  var WHATSAPP = "525611962338";
 
   document.querySelectorAll('.js-wa').forEach(function (a) {
     a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(a.dataset.msg);
@@ -222,4 +225,3 @@ footer{margin-top:30px;color:var(--suave);font-size:13px}
 </script>
 </body>
 </html>
-
