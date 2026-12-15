@@ -1,1 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canciones con Historia · Tu historia hecha canción</title>
+<meta name="description" content="Canciones personalizadas con tu historia, desde $100. Balada, corrido, cumbia, banda o pop. Lista en 24 a 48 horas.">
+<meta property="og:title" content="🎶 Tu historia convertida en canción · desde $100">
+<meta property="og:description" content="Regala una canción única con su nombre y su historia. Balada, corrido, cumbia, banda o pop. Lista en 24 a 48 horas.">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--crema:#fff8ef;--papel:#fffdf9;--rosa:#d6336c;--rosa-s:#fbe3ec;--cempa:#f2a531;--cempa-s:#fdf0d9;--turq:#2a9d8f;--turq-s:#e3f4f2;--tinta:#3b2a33;--suave:#7a6470;--wa:#25d366}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:hidden}
+body{font-family:Nunito,sans-serif;color:var(--tinta);background:var(--crema);
+background-image:radial-gradient(circle at 12% 18%,#fde7d4 0,transparent 38%),radial-gradient(circle at 88% 55%,#fbe3ec 0,transparent 40%)}
+a{color:inherit}
+.picado{display:flex;justify-content:center;overflow:hidden;height:64px}
+.picado svg{flex:0 0 auto;width:80px;height:64px;animation:mece 4s ease-in-out infinite;transform-origin:top center}
+.picado svg:nth-child(2n){animation-delay:-2s}
+@keyframes mece{50%{transform:rotate(2deg)}}
+main{max-width:720px;margin:0 auto;padding:6px 20px 110px;text-align:center}
+.eti{display:inline-block;margin-top:18px;background:var(--rosa-s);color:var(--rosa);font-weight:800;font-size:12px;letter-spacing:2.5px;padding:6px 14px;border-radius:999px}
+h1{font:600 clamp(40px,10.5vw,74px)/1 Fraunces,serif;color:var(--tinta);margin-top:14px;letter-spacing:-.5px}
+h1 em{font-style:italic;color:var(--rosa)}
+.lema{font-size:clamp(17px,4.4vw,20px);color:var(--suave);margin:14px auto 0;max-width:520px;line-height:1.5}
+.desde{display:inline-flex;align-items:baseline;gap:8px;margin-top:20px;background:var(--papel);border-radius:18px;padding:10px 20px;box-shadow:0 10px 26px -16px rgba(214,51,108,.5)}
+.desde small{color:var(--suave);font-weight:700}
+.desde b{font:600 40px Fraunces,serif;color:var(--rosa)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:800;border-radius:999px;padding:15px 26px;font-size:17px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 12px 26px -12px rgba(37,211,102,.8)}
+.btn-wa svg{width:22px;height:22px}
+.cta{margin-top:22px}
+h2{font:600 clamp(26px,6.5vw,34px) Fraunces,serif;margin:56px 0 8px}
+.h2sub{color:var(--suave);margin-bottom:22px}
+/* estilos musicales */
+.estilos{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.estilos span{background:var(--papel);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;box-shadow:0 6px 16px -12px rgba(59,42,51,.5)}
+/* precios */
+.precios{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));text-align:left}
+.plan{background:var(--papel);border-radius:22px;padding:22px 20px 20px;box-shadow:0 12px 30px -20px rgba(59,42,51,.55);position:relative;display:flex;flex-direction:column}
+.plan h3{font:600 22px Fraunces,serif}
+.plan .precio{font:600 44px/1 Fraunces,serif;color:var(--tinta);margin:10px 0 2px}
+.plan .precio sup{font-size:20px;vertical-align:top;margin-right:2px}
+.plan .nota{color:var(--suave);font-size:14px}
+.plan ul{list-style:none;padding:0;margin:16px 0 18px;flex:1}
+.plan li{padding:6px 0 6px 26px;position:relative;line-height:1.4;font-size:15px}
+.plan li:before{content:"✓";position:absolute;left:0;top:6px;font-weight:800;color:var(--turq)}
+.plan .btn{padding:12px 18px;font-size:15px;width:100%}
+.btn-sec{background:var(--tinta);color:#fff}
+.plan.top{background:linear-gradient(165deg,#d6336c,#e8577f 60%,#f2a531);color:#fff;transform:translateY(-6px);box-shadow:0 22px 44px -18px rgba(214,51,108,.7)}
+.plan.top .precio,.plan.top .nota{color:#fff}
+.plan.top li:before{color:#fff}
+.plan.top .btn{background:#fff;color:var(--rosa)}
+.cinta{position:absolute;top:-12px;right:16px;background:var(--cempa);color:#fff;font-weight:800;font-size:12px;letter-spacing:1px;padding:5px 11px;border-radius:999px;box-shadow:0 6px 14px -6px rgba(242,165,49,.9)}
+/* ejemplos */
+.ejemplos{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));text-align:left}
+.ej{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--papel);border-radius:20px;padding:18px;box-shadow:0 10px 26px -18px rgba(59,42,51,.55);transition:transform .15s}
+.ej:hover{transform:translateY(-3px)}
+.ej i{font-style:normal;font-size:28px;width:50px;height:50px;border-radius:15px;display:grid;place-items:center}
+.ej b{font:600 19px Fraunces,serif;margin-top:6px}
+.ej span{color:var(--suave);font-size:14px;line-height:1.4}
+.ej u{text-decoration:none;color:var(--rosa);font-weight:800;font-size:14px;margin-top:4px}
+/* pasos */
+.pasos{display:grid;gap:12px;text-align:left}
+.paso{display:flex;gap:14px;align-items:flex-start;background:var(--papel);border-radius:18px;padding:16px 18px;box-shadow:0 8px 22px -16px rgba(59,42,51,.45)}
+.paso .n{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:600 18px Fraunces,serif;color:#fff;background:var(--rosa)}
+.paso:nth-child(2) .n{background:var(--cempa)}.paso:nth-child(3) .n{background:var(--turq)}.paso:nth-child(4) .n{background:var(--tinta)}
+.paso b{display:block}
+.paso span{color:var(--suave);font-size:15px;line-height:1.45}
+/* ocasiones */
+.ocasiones{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.ocasiones div{background:var(--papel);border-radius:16px;padding:14px 10px;font-weight:700;font-size:15px;box-shadow:0 6px 16px -12px rgba(59,42,51,.5)}
+.ocasiones div i{font-style:normal;display:block;font-size:26px;margin-bottom:4px}
+/* preguntas */
+.faq{text-align:left;display:grid;gap:10px}
+.faq details{background:var(--papel);border-radius:16px;box-shadow:0 6px 16px -12px rgba(59,42,51,.5)}
+.faq summary{cursor:pointer;list-style:none;padding:15px 18px;font-weight:800;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"＋";color:var(--cempa);transition:transform .2s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq p{padding:0 18px 16px;color:var(--suave);line-height:1.55}
+.final{margin-top:56px;background:var(--tinta);color:#fff;border-radius:26px;padding:34px 22px}
+.final h2{margin:0 0 8px;color:#fff}
+.final p{opacity:.85;margin-bottom:20px}
+footer{margin-top:30px;color:var(--suave);font-size:13px}
+/* boton flotante */
+.flota{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:10;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.picado svg{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="picado" aria-hidden="true"></div>
+
+<main>
+  <span class="eti">🎶 CANCIONES CON HISTORIA</span>
+  <h1>Tu historia,<br>convertida en <em>canción</em></h1>
+  <p class="lema">Me cuentas cómo se conocieron, sus apodos y sus anécdotas, y te hago una canción única con su nombre. El regalo que nadie más le va a dar.</p>
+  <div class="desde"><small>desde</small><b>$100</b></div>
+  <div class="cta"><a class="btn btn-wa js-wa" data-msg="¡Hola! Quiero una canción personalizada 🎶" href="#">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+    Pide la tuya por WhatsApp</a></div>
+
+  <div class="estilos">
+    <span>🎸 Balada romántica</span><span>🤠 Corrido</span><span>💃 Cumbia</span><span>🎺 Banda</span><span>🎤 Pop</span><span>🌹 Bolero</span>
+  </div>
+
+  <h2>Precios</h2>
+  <p class="h2sub">Sin sorpresas. Pagas la mitad al pedir y la otra mitad al recibir.</p>
+  <div class="precios">
+    <div class="plan">
+      <h3>Canción</h3>
+      <div class="precio"><sup>$</sup>100</div>
+      <div class="nota">Lista en 48 horas</div>
+      <ul>
+        <li>Canción personalizada con su nombre y su historia</li>
+        <li>El estilo que quieras</li>
+        <li>Link para escucharla y compartirla</li>
+      </ul>
+      <a class="btn btn-sec js-wa" data-msg="¡Hola! Me interesa la Canción de $100 🎶" href="#">La quiero</a>
+    </div>
+    <div class="plan top">
+      <span class="cinta">MÁS PEDIDO</span>
+      <h3>Canción + Página</h3>
+      <div class="precio"><sup>$</sup>150</div>
+      <div class="nota">Lista en 48 horas</div>
+      <ul>
+        <li>Todo lo de la Canción</li>
+        <li>Página bonita con la canción, la letra y su historia</li>
+        <li>Un mensaje especial tuyo ("Te amo", "Feliz cumpleaños"…)</li>
+      </ul>
+      <a class="btn js-wa" data-msg="¡Hola! Me interesa la Canción + Página de $150 💛" href="#">La quiero</a>
+    </div>
+    <div class="plan">
+      <h3>Express</h3>
+      <div class="precio"><sup>$</sup>200</div>
+      <div class="nota">Lista el mismo día</div>
+      <ul>
+        <li>Todo lo de Canción + Página</li>
+        <li>Entrega en menos de 24 horas</li>
+        <li>2 versiones para que elijas la que más te guste</li>
+      </ul>
+      <a class="btn btn-sec js-wa" data-msg="¡Hola! Necesito la canción Express de $200 ⚡" href="#">La necesito ya</a>
+    </div>
+  </div>
+
+  <h2>Escucha ejemplos reales</h2>
+  <p class="h2sub">Ábrelos y dale play.</p>
+  <div class="ejemplos">
+    <a class="ej" href="https://caos-systems.vercel.app/xochitl/" target="_blank" rel="noopener">
+      <i style="background:var(--rosa-s)">🎂</i><b>Feliz cumpleaños, Xóchitl</b>
+      <span>Balada romántica: cómo se conocieron en un viaje a Oaxaca.</span><u>Escuchar →</u></a>
+    <a class="ej" href="https://caos-systems.vercel.app/xochitl-limpieza/" target="_blank" rel="noopener">
+      <i style="background:var(--cempa-s)">🌺</i><b>Xóchitl de Oaxaca</b>
+      <span>Balada con humor: sus manías, su forma de ser y el día que todo empezó.</span><u>Escuchar →</u></a>
+    <a class="ej" href="https://caos-systems.vercel.app/capibara/" target="_blank" rel="noopener">
+      <i style="background:var(--turq-s)">🤠</i><b>El Capibara</b>
+      <span>Corrido tumbado para un compañero de trabajo. Para reírse en la oficina.</span><u>Escuchar →</u></a>
+  </div>
+
+  <h2>¿Cómo funciona?</h2>
+  <p class="h2sub">Así de fácil.</p>
+  <div class="pasos">
+    <div class="paso"><span class="n">1</span><div><b>Me escribes por WhatsApp</b><span>Me dices para quién es y la ocasión.</span></div></div>
+    <div class="paso"><span class="n">2</span><div><b>Me cuentas su historia</b><span>Cómo se conocieron, apodos, anécdotas, lo que la hace especial. Entre más detalles, mejor queda.</span></div></div>
+    <div class="paso"><span class="n">3</span><div><b>Eliges el estilo</b><span>Balada, corrido, cumbia, banda, pop… o "que suene como…".</span></div></div>
+    <div class="paso"><span class="n">4</span><div><b>Te la entrego</b><span>Recibes tu link listo para mandárselo o ponérselo en el momento especial.</span></div></div>
+  </div>
+
+  <h2>Perfecta para</h2>
+  <p class="h2sub">Cualquier fecha que quieras hacer inolvidable.</p>
+  <div class="ocasiones">
+    <div><i>🎂</i>Cumpleaños</div><div><i>💍</i>Aniversarios</div><div><i>❤️</i>14 de febrero</div>
+    <div><i>🌷</i>Día de las Madres</div><div><i>👔</i>Día del Padre</div><div><i>👑</i>XV años</div>
+    <div><i>💒</i>Bodas</div><div><i>🎓</i>Graduaciones</div><div><i>😂</i>Para echar carrilla</div>
+  </div>
+
+  <h2>Preguntas</h2>
+  <p class="h2sub">Lo que más me preguntan.</p>
+  <div class="faq">
+    <details><summary>¿La canción es de verdad única?</summary><p>Sí. La letra se escribe desde cero con la historia que tú me cuentas: nombres, lugares y anécdotas reales. No hay dos iguales.</p></details>
+    <details><summary>¿Quién canta?</summary><p>La canción se produce con voz y música generadas con inteligencia artificial, a partir de la letra que escribo con tu historia. Puedes elegir voz de hombre o de mujer.</p></details>
+    <details><summary>¿Cómo pago?</summary><p>Transferencia o depósito. Pagas la mitad al pedir y la otra mitad cuando te la entrego.</p></details>
+    <details><summary>¿Y si quiero cambiar algo?</summary><p>Incluye un ajuste a la letra sin costo, por ejemplo un nombre, un detalle o una frase.</p></details>
+    <details><summary>¿Me puedo quedar con la canción?</summary><p>Sí. El link es tuyo para siempre; se lo puedes mandar por WhatsApp o compartir en redes.</p></details>
+  </div>
+
+  <section class="final">
+    <h2>Regálale algo que nunca va a olvidar</h2>
+    <p>Desde $100. Escríbeme y te la tengo en 48 horas.</p>
+    <a class="btn btn-wa js-wa" data-msg="¡Hola! Quiero una canción personalizada 🎶" href="#">Pide la tuya por WhatsApp</a>
+  </section>
+
+  <footer>Canciones con Historia · Hechas con cariño 💛</footer>
+</main>
+
+<a class="btn btn-wa flota js-wa" data-msg="¡Hola! Quiero una canción personalizada 🎶" href="#">💬 Pedir mi canción</a>
+
+<script>
+  // ⬇️ CAMBIA AQUÍ TU NÚMERO DE WHATSAPP: 52 + 10 dígitos, sin espacios ni signos
+  var WHATSAPP = "52XXXXXXXXXX";
+
+  document.querySelectorAll('.js-wa').forEach(function (a) {
+    a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(a.dataset.msg);
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+  // Papel picado
+  (function () {
+    var c = ['#d6336c', '#f2a531', '#2a9d8f', '#8e44ad', '#e76f51'];
+    var n = Math.ceil(window.innerWidth / 80) + 1, html = '';
+    for (var k = 0; k < n; k++) {
+      html += '<svg viewBox="0 0 92 74"><path d="M0 0h92v4H0z" fill="#b99"/>' +
+        '<path d="M6 4h80v52l-8 8-8-8-8 8-8-8-8 8-8-8-8 8-8-8-8 8-8-8z" fill="' + c[k % c.length] + '"/>' +
+        '<g fill="#fff8ef"><circle cx="46" cy="24" r="7"/><path d="M46 12l3 6h-6z"/><path d="M46 36l3-6h-6z"/>' +
+        '<path d="M34 24l6-3v6z"/><path d="M58 24l-6-3v6z"/><circle cx="20" cy="42" r="3"/><circle cx="72" cy="42" r="3"/><circle cx="46" cy="46" r="3"/></g></svg>';
+    }
+    document.querySelector('.picado').innerHTML = html;
+  })();
+</script>
+</body>
+</html>
 
