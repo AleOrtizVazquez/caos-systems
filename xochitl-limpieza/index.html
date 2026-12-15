@@ -62,11 +62,20 @@ details[open] summary:after{transform:rotate(45deg)}
 .versos .coro b{background:var(--rosa)}
 .versos .coro{border-left:3px solid var(--rosa-s);padding-left:12px}
 .versos em{color:var(--suave)}
+/* te amo */
+.amo{margin-top:40px;background:linear-gradient(160deg,#d6336c,#e8577f 55%,#f2a531);color:#fff;border-radius:26px;padding:34px 24px 30px;box-shadow:0 20px 44px -18px rgba(214,51,108,.6);position:relative;overflow:hidden}
+.amo:before,.amo:after{content:"❤";position:absolute;font-size:120px;opacity:.08;line-height:1}
+.amo:before{left:-18px;top:-20px}.amo:after{right:-14px;bottom:-30px}
+.latido{font-size:58px;display:inline-block;animation:late 1.3s ease-in-out infinite}
+@keyframes late{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.amo h3{font:600 clamp(40px,11vw,64px)/1 Fraunces,serif;margin-top:6px}
+.amo p{font-size:17px;line-height:1.6;margin:14px auto 0;max-width:440px;opacity:.95}
+.amo .firma{font:italic 500 18px Fraunces,serif;margin-top:18px;opacity:1}
 footer{margin-top:40px;color:var(--suave);font:italic 500 17px Fraunces,serif}
 footer small{display:block;font:400 13px Nunito,sans-serif;margin-top:6px;opacity:.8}
 .flor{position:fixed;top:-30px;font-size:20px;pointer-events:none;animation:cae linear forwards;z-index:5}
 @keyframes cae{to{transform:translateY(112vh) rotate(300deg);opacity:.15}}
-@media (prefers-reduced-motion:reduce){.flor,.picado svg,.disco{animation:none}.flor{display:none}}
+@media (prefers-reduced-motion:reduce){.flor,.picado svg,.disco,.latido{animation:none}.flor{display:none}}
 </style>
 </head>
 <body>
@@ -114,6 +123,13 @@ footer small{display:block;font:400 13px Nunito,sans-serif;margin-top:6px;opacit
       <p><em>Y todavía no sé qué fue más difícil:<br>pedirte el número…<br>o que me dejes entrar a la sala con zapatos.</em></p>
     </div>
   </details>
+
+  <section class="amo">
+    <span class="latido" aria-hidden="true">❤️</span>
+    <h3>Te amo, Xóchitl</h3>
+    <p>Gracias por decir que sí aquella tarde, al bajar del camión. Desde entonces, cada día contigo es mi viaje favorito.</p>
+    <p class="firma">— El de la fila siete 💛</p>
+  </section>
 
   <footer>Xóchitl significa flor 🌺<small>y tú floreciste en mi camino</small></footer>
 </main>
