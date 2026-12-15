@@ -63,6 +63,34 @@ details[open] summary:after{transform:rotate(45deg)}
 .versos .coro b{background:var(--rosa)}
 .versos .coro{border-left:3px solid var(--rosa-s);padding-left:12px}
 .versos em{color:var(--suave)}
+/* pastel */
+.pastel{margin-top:40px;background:var(--papel);border-radius:26px;padding:28px 20px 26px;box-shadow:0 8px 22px -16px rgba(59,42,51,.4)}
+.pastel h2{margin:0 0 6px}
+.pastel .ins{color:var(--suave);font-size:15px}
+.torta{position:relative;width:200px;height:190px;margin:18px auto 6px;border:0;background:none;cursor:pointer;padding:0;display:block}
+.torta:focus-visible{outline:3px solid var(--cempa);outline-offset:6px;border-radius:18px}
+.piso{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px 14px 10px 10px}
+.p1{bottom:10px;width:190px;height:62px;background:#f6c9d6;box-shadow:inset 0 -10px 0 #eeb0c2}
+.p2{bottom:68px;width:140px;height:52px;background:#fff1e0;box-shadow:inset 0 -8px 0 #f8dfc4}
+.p1:before,.p2:before{content:"";position:absolute;left:0;right:0;top:0;height:14px;border-radius:14px 14px 0 0;
+background:radial-gradient(circle at 10px 0,#fff 9px,transparent 10px) 0 0/20px 16px repeat-x}
+.plato{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:210px;height:14px;border-radius:50%;background:#e6d7cc}
+.punto{position:absolute;width:8px;height:8px;border-radius:50%}
+.vela{position:absolute;bottom:118px;left:50%;transform:translateX(-50%);width:12px;height:42px;border-radius:4px;
+background:repeating-linear-gradient(135deg,#fff 0 6px,var(--turq) 6px 12px)}
+.llama{position:absolute;left:50%;bottom:40px;width:16px;height:26px;margin-left:-8px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+background:radial-gradient(circle at 50% 70%,#fff6c2 0 25%,#ffc93c 45%,#ff8a1f 75%);box-shadow:0 0 18px 6px rgba(255,190,60,.55);
+animation:baila .5s ease-in-out infinite alternate;transform-origin:50% 100%;transition:opacity .4s,transform .4s}
+@keyframes baila{to{transform:scale(1.08,.94) rotate(3deg)}}
+.apagada .llama{opacity:0;transform:scale(.2);animation:none}
+.humo{position:absolute;left:50%;bottom:44px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#cfc4c9;opacity:0}
+.apagada .humo{animation:humo 1.6s ease-out forwards}
+@keyframes humo{0%{opacity:.7;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-60px) scale(3)}}
+.deseo{min-height:52px;margin-top:8px;font:italic 600 22px/1.3 Fraunces,serif;color:var(--rosa);opacity:0;transition:opacity .6s}
+.deseo.ver{opacity:1}
+.deseo small{display:block;font:400 15px Nunito,sans-serif;color:var(--suave);margin-top:4px}
+.otra{margin-top:10px;background:none;border:2px solid var(--rosa-s);color:var(--rosa);font:700 14px Nunito,sans-serif;padding:8px 16px;border-radius:999px;cursor:pointer;display:none}
+.confeti{position:fixed;width:9px;height:14px;top:-20px;z-index:6;pointer-events:none;animation:cae linear forwards}
 /* te amo */
 .amo{margin-top:40px;background:linear-gradient(160deg,#d6336c,#e8577f 55%,#f2a531);color:#fff;border-radius:26px;padding:34px 24px 30px;box-shadow:0 20px 44px -18px rgba(214,51,108,.6);position:relative;overflow:hidden}
 .amo:before,.amo:after{content:"❤";position:absolute;font-size:120px;opacity:.08;line-height:1}
@@ -96,7 +124,7 @@ footer small{display:block;font:400 13px Nunito,sans-serif;margin-top:6px;opacit
     </div>
     <div class="player">
       <div class="in">
-        <iframe src="https://suno.com/embed/7a4d5067-bec5-41df-bcaf-c70a7a40bd97" title="Xóchitl de Oaxaca" allow="autoplay; encrypted-media" loading="lazy"></iframe>
+        <iframe src="https://suno.com/embed/7b329601-187a-4c8f-9728-df84bfc540e7" title="Xóchitl de Oaxaca" allow="autoplay; encrypted-media" loading="lazy"></iframe>
         <div class="tapa t-arriba"></div><div class="tapa t-izq"></div><div class="tapa t-abajo"></div>
       </div>
     </div>
@@ -112,19 +140,35 @@ footer small{display:block;font:400 13px Nunito,sans-serif;margin-top:6px;opacit
   <details class="letra">
     <summary>Leer la letra</summary>
     <div class="versos">
+      <p><b>INTRO</b><br><em>Hoy que cumples años te quiero contar<br>cómo empezó todo, por si se te olvida…</em></p>
       <p><b>VERSO 1</b><br>Era un autobús con rumbo a Oaxaca,<br>de esos que se sacuden en cada curva de la sierra,<br>tú en la fila cuatro, yo en la fila siete,<br>yo mirando la ventana y en la ventana tu reflejo.</p>
       <p>Seis horas de carretera ensayando un "hola",<br>seis horas de cobarde con la frase en la garganta,<br>pasamos Monte Albán, pasamos por Santo Domingo,<br>y yo, que hablo de todo, ese día me quedé callado.</p>
       <p><b>PRE-CORO</b><br>Y me decía: "ahora, ahora o nunca",<br>pero el nunca iba ganando kilómetro a kilómetro…</p>
       <p class="coro"><b>CORO</b><br>Y bajamos del camión,<br>se me escapó del pecho el corazón,<br>te pedí tu número sin anestesia<br>y me lo diste sin pensarlo, sin pedir explicación.<br>Diez dígitos, Xóchitl,<br>diez números que me cambiaron la vida,<br>fui a Oaxaca por un mezcal y unas tlayudas<br>y volví con la mujer de mi vida.</p>
-      <p><b>VERSO 2</b><br>Hoy el calendario se puso de fiesta,<br>hoy el sol salió temprano nomás para verte,<br>hoy no hay pendientes, ni prisas, ni trabajo,<br>hoy el mundo entero gira alrededor de ti.</p>
-      <p>Y si me preguntan qué te regalo este año,<br>no me alcanza ni la tienda ni el aguinaldo,<br>así que te traje lo único que tengo,<br>una guitarra, una historia y este corazón.</p>
-      <p><b>PRE-CORO</b><br>Y yo, que no sé cantar bonito,<br>te canto esto porque hoy es tu día…</p>
+      <p><b>VERSO 2</b><br>Hoy conozco tus manías y me las sé de memoria,<br>la escoba es tu bandera y el cloro tu perfume,<br>si una mota de polvo se atreve a quedarse en la mesa,<br>la persigues como si debiera la renta.</p>
+      <p>Me has hecho quitarme los zapatos en la puerta,<br>me has corrido de la cocina por mojar la estufa,<br>tu casa brilla tanto que me da miedo pisarla,<br>pero lo que más brilla es cómo me miras.</p>
+      <p>Y hoy que es tu cumpleaños, por una vez te lo pido,<br>suelta la escoba, que el día es para ti.</p>
+      <p><b>PRE-CORO</b><br>Y yo, que fui un desorden con patas,<br>encontré el orden en tus manos…</p>
       <p class="coro"><b>CORO</b><br>Porque bajamos del camión,<br>se me escapó del pecho el corazón,<br>te pedí tu número sin anestesia<br>y me lo diste sin pensarlo, sin pedir explicación.<br>Diez dígitos, Xóchitl,<br>diez números que me cambiaron la vida,<br>fui a Oaxaca por un mezcal y unas tlayudas<br>y volví con la mujer de mi vida.</p>
-      <p><b>PUENTE</b><br><em>Trabajas como si el día tuviera treinta horas,<br>y todavía te sobra tiempo para ayudar a cualquiera,<br>le prestas la mano al vecino, al amigo, al extraño,<br>y luego me preguntas a mí si estoy cansado.<br>Si el amor tuviera nombre de flor, se llamaría como tú,<br>porque Xóchitl significa flor,<br>y tú floreciste en mi camino a mitad de la sierra.</em></p>
-      <p class="coro"><b>CORO FINAL</b><br>Feliz cumpleaños, mi amor,<br>que la vida te devuelva todo lo que das,<br>hay quien dice que el destino no existe,<br>pero yo tengo diez dígitos que dicen lo contrario.<br>Xóchitl Ayala,<br>feliz cumpleaños, flor de mi vida,<br>fui a Oaxaca de excursión<br>y regresé contigo en el corazón.</p>
-      <p><em>Feliz cumpleaños, Xóchitl…<br>gracias por decir que sí<br>aquella tarde, al bajar del camión.</em></p>
+      <p><b>PUENTE</b><br><em>Trabajas como si el día tuviera treinta horas,<br>y todavía te sobra tiempo para ayudar a cualquiera,<br>le prestas la mano al vecino, al amigo, al extraño,<br>y luego me preguntas a mí si estoy cansado.<br>Si el amor tuviera nombre de flor, se llamaría como tú,<br>porque Xóchitl significa flor,<br>y tú floreciste en mi camino a mitad de la sierra.<br>Y cada año que cumples, floreces otra vez.</em></p>
+      <p class="coro"><b>CORO FINAL</b><br>Y bajamos del camión<br>y la vida dio la vuelta en esa estación,<br>hay quien dice que el destino no existe,<br>pero yo tengo diez dígitos que dicen lo contrario.<br>Xóchitl Ayala,<br>la que limpia hasta el alma,<br>fui a Oaxaca de excursión<br>y regresé con la casa del corazón.</p>
+      <p><em>Y todavía no sé qué fue más difícil:<br>pedirte el número…<br>o que me dejes entrar a la sala con zapatos.</em></p>
+      <p><b>FINAL</b><br>Feliz cumpleaños, Xóchitl,<br>hoy entro descalzo, nomás por ti.</p>
     </div>
   </details>
+
+  <section class="pastel">
+    <h2>Pide un deseo</h2>
+    <p class="ins">Cierra los ojos, piensa en algo bonito… y toca la vela para soplarla 🕯️</p>
+    <button class="torta" type="button" aria-label="Soplar la vela del pastel">
+      <span class="plato"></span>
+      <span class="piso p1"></span>
+      <span class="piso p2"></span>
+      <span class="vela"><span class="llama"></span><span class="humo"></span></span>
+    </button>
+    <p class="deseo" aria-live="polite"></p>
+    <button class="otra" type="button">Volver a prender la vela</button>
+  </section>
 
   <section class="amo">
     <span class="latido" aria-hidden="true">❤️</span>
@@ -157,6 +201,47 @@ footer small{display:block;font:400 13px Nunito,sans-serif;margin-top:6px;opacit
     var p = document.querySelector('.player'), i = p.querySelector('.in');
     function ajustar() { var s = Math.min(1, p.clientWidth / 520); i.style.transform = 'scale(' + s + ')'; p.style.height = (192 * s) + 'px'; }
     ajustar(); window.addEventListener('resize', ajustar);
+  })();
+  // Pastel: al tocar la vela se apaga, sale confeti y un mensaje de cumpleaños
+  (function () {
+    var torta = document.querySelector('.torta'), deseo = document.querySelector('.deseo'), otra = document.querySelector('.otra');
+    var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var mensajes = [
+      '¡Que se cumpla tu deseo, mi flor! 🌺<small>Y si no, aquí estoy yo para ayudarte a cumplirlo.</small>',
+      'Que este año te dé tanto como tú das 💛<small>Que te sobren abrazos, risas y días tranquilos.</small>',
+      'Que florezcas más que nunca 🌸<small>Feliz cumpleaños, Xóchitl. Te amo.</small>'
+    ], i = 0;
+    torta.addEventListener('click', function () {
+      if (torta.classList.contains('apagada')) return;
+      torta.classList.add('apagada');
+      deseo.innerHTML = mensajes[i % mensajes.length]; i++;
+      deseo.classList.add('ver');
+      otra.style.display = 'inline-block';
+      if (quieto) return;
+      var col = ['#d6336c', '#f2a531', '#2a9d8f', '#8e44ad', '#e76f51'];
+      for (var k = 0; k < 60; k++) {
+        var c = document.createElement('span');
+        c.className = 'confeti';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.background = col[k % col.length];
+        c.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
+        c.style.animationDelay = (Math.random() * .6) + 's';
+        document.body.appendChild(c);
+        (function (e) { setTimeout(function () { e.remove(); }, 6000); })(c);
+      }
+    });
+    otra.addEventListener('click', function () {
+      torta.classList.remove('apagada');
+      deseo.classList.remove('ver');
+      otra.style.display = 'none';
+    });
+    // Puntitos de colores en el pastel
+    var p1 = document.querySelector('.p1'), cols = ['#d6336c', '#2a9d8f', '#f2a531', '#8e44ad'];
+    for (var j = 0; j < 7; j++) {
+      var d = document.createElement('span'); d.className = 'punto';
+      d.style.left = (14 + j * 26) + 'px'; d.style.top = (j % 2 ? 34 : 26) + 'px'; d.style.background = cols[j % 4];
+      p1.appendChild(d);
+    }
   })();
   // Flores que caen unos segundos al abrir
   (function () {
