@@ -1,1 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Xóchitl de Oaxaca</title>
+<meta property="og:title" content="Xóchitl de Oaxaca 🌺">
+<meta property="og:description" content="La historia que empezó al bajar del camión.">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--crema:#fff8ef;--papel:#fffdf9;--rosa:#d6336c;--rosa-s:#fbe3ec;--cempa:#f2a531;--turq:#2a9d8f;--tinta:#3b2a33;--suave:#7a6470}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:hidden}
+body{min-height:100vh;font-family:Nunito,sans-serif;color:var(--tinta);background:var(--crema);
+background-image:radial-gradient(circle at 15% 25%,#fde7d4 0,transparent 40%),radial-gradient(circle at 85% 60%,#fbe3ec 0,transparent 42%)}
+/* papel picado */
+.picado{display:flex;justify-content:center;gap:0;overflow:hidden;height:74px}
+.picado svg{flex:0 0 auto;width:92px;height:74px;animation:mece 4s ease-in-out infinite;transform-origin:top center}
+.picado svg:nth-child(2n){animation-delay:-2s}
+@keyframes mece{50%{transform:rotate(2deg)}}
+main{max-width:640px;margin:0 auto;padding:8px 20px 48px;text-align:center}
+.eti{display:inline-block;margin-top:18px;background:var(--rosa-s);color:var(--rosa);font-weight:700;font-size:12px;letter-spacing:2.5px;padding:6px 14px;border-radius:999px}
+h1{font:600 clamp(56px,16vw,112px)/.95 Fraunces,serif;color:var(--rosa);margin-top:14px;letter-spacing:-1px}
+h1 span{color:var(--cempa)}
+.lema{font:italic 500 clamp(18px,4.6vw,22px)/1.4 Fraunces,serif;color:var(--suave);margin-top:10px}
+/* tarjeta del reproductor */
+.tarjeta{margin:30px auto 0;background:var(--papel);border-radius:24px;padding:18px;box-shadow:0 18px 40px -18px rgba(214,51,108,.35),0 2px 0 rgba(0,0,0,.03);position:relative}
+.tarjeta:before{content:"";position:absolute;inset:-6px;border-radius:28px;border:2px dashed #f4c7d6;pointer-events:none}
+.cab{display:flex;align-items:center;gap:14px;margin-bottom:14px;text-align:left}
+.disco{width:58px;height:58px;border-radius:50%;flex:0 0 auto;background:radial-gradient(circle,var(--cempa) 0 18%,#2b1d24 19% 22%,#3b2a33 23% 100%);
+box-shadow:inset 0 0 0 3px #4d3843,inset 0 0 0 9px #2b1d24,inset 0 0 0 11px #4d3843;animation:gira 6s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.cab b{display:block;font:600 20px Fraunces,serif;color:var(--tinta)}
+.cab small{color:var(--suave);font-size:14px}
+/* Reproductor recortado: capas invisibles tapan portada, título y liga; quedan play y barra de avance. */
+.player{position:relative;max-width:520px;margin:0 auto;height:192px;border-radius:16px;overflow:hidden;background:#1e2a5e}
+.player .in{position:absolute;left:0;top:0;width:520px;height:192px;transform-origin:0 0}
+.player iframe{display:block;width:520px;height:240px;border:0}
+.player .tapa{position:absolute;z-index:2}
+.player .t-arriba{left:0;right:0;top:0;height:110px}
+.player .t-izq{left:0;top:0;bottom:0;width:176px}
+.player .t-abajo{left:0;right:0;top:176px;bottom:0}
+/* historia */
+h2{font:600 26px Fraunces,serif;color:var(--tinta);margin:44px 0 18px}
+.pasos{display:grid;gap:14px;text-align:left}
+.paso{display:flex;gap:14px;align-items:flex-start;background:var(--papel);border-radius:18px;padding:16px 18px;box-shadow:0 8px 22px -16px rgba(59,42,51,.4)}
+.paso i{font-style:normal;font-size:26px;line-height:1;width:44px;height:44px;flex:0 0 auto;border-radius:14px;display:grid;place-items:center}
+.paso:nth-child(1) i{background:#e3f4f2}.paso:nth-child(2) i{background:#fdf0d9}.paso:nth-child(3) i{background:var(--rosa-s)}
+.paso b{display:block;color:var(--tinta)}
+.paso span{color:var(--suave);font-size:15px;line-height:1.45}
+/* letra */
+.letra{margin-top:34px;background:var(--papel);border-radius:22px;text-align:left;box-shadow:0 8px 22px -16px rgba(59,42,51,.4);overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:18px 22px;font:600 19px Fraunces,serif;color:var(--rosa);display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";font-family:Nunito,sans-serif;color:var(--cempa);transition:transform .25s}
+details[open] summary:after{transform:rotate(45deg)}
+.versos{padding:0 22px 14px}
+.versos p{margin:0 0 18px;line-height:1.65;color:#4d3a44}
+.versos b{display:inline-block;font-size:11px;letter-spacing:2px;color:#fff;background:var(--turq);padding:3px 9px;border-radius:999px;margin-bottom:6px}
+.versos .coro b{background:var(--rosa)}
+.versos .coro{border-left:3px solid var(--rosa-s);padding-left:12px}
+.versos em{color:var(--suave)}
+/* te amo */
+.amo{margin-top:40px;background:linear-gradient(160deg,#d6336c,#e8577f 55%,#f2a531);color:#fff;border-radius:26px;padding:34px 24px 30px;box-shadow:0 20px 44px -18px rgba(214,51,108,.6);position:relative;overflow:hidden}
+.amo:before,.amo:after{content:"❤";position:absolute;font-size:120px;opacity:.08;line-height:1}
+.amo:before{left:-18px;top:-20px}.amo:after{right:-14px;bottom:-30px}
+.latido{font-size:58px;display:inline-block;animation:late 1.3s ease-in-out infinite}
+@keyframes late{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.amo h3{font:600 clamp(40px,11vw,64px)/1 Fraunces,serif;margin-top:6px}
+.amo p{font-size:17px;line-height:1.6;margin:14px auto 0;max-width:440px;opacity:.95}
+.amo .firma{font:italic 500 18px Fraunces,serif;margin-top:18px;opacity:1}
+footer{margin-top:40px;color:var(--suave);font:italic 500 17px Fraunces,serif}
+footer small{display:block;font:400 13px Nunito,sans-serif;margin-top:6px;opacity:.8}
+.flor{position:fixed;top:-30px;font-size:20px;pointer-events:none;animation:cae linear forwards;z-index:5}
+@keyframes cae{to{transform:translateY(112vh) rotate(300deg);opacity:.15}}
+@media (prefers-reduced-motion:reduce){.flor,.picado svg,.disco,.latido{animation:none}.flor{display:none}}
+</style>
+</head>
+<body>
 
+<div class="picado" aria-hidden="true"></div>
+
+<main>
+  <span class="eti">OAXACA · FILA 4 · FILA 7</span>
+  <h1>Xóchitl<span>.</span></h1>
+  <p class="lema">La historia que empezó al bajar del camión</p>
+
+  <section class="tarjeta">
+    <div class="cab">
+      <div class="disco" aria-hidden="true"></div>
+      <div><b>Xóchitl de Oaxaca</b><small>Una canción para la flor de mi vida</small></div>
+    </div>
+    <div class="player">
+      <div class="in">
+        <iframe src="https://suno.com/embed/8aa9f63a-69f8-4300-8a03-67bdee516b71" title="Xóchitl de Oaxaca" allow="autoplay; encrypted-media" loading="lazy"></iframe>
+        <div class="tapa t-arriba"></div><div class="tapa t-izq"></div><div class="tapa t-abajo"></div>
+      </div>
+    </div>
+  </section>
+
+  <h2>Cómo empezó todo</h2>
+  <div class="pasos">
+    <div class="paso"><i>🚌</i><div><b>Rumbo a Oaxaca</b><span>Tú en la fila cuatro, yo en la siete, mirando tu reflejo en la ventana.</span></div></div>
+    <div class="paso"><i>🤐</i><div><b>Seis horas sin decir nada</b><span>Monte Albán, Santo Domingo… y la frase atorada en la garganta.</span></div></div>
+    <div class="paso"><i>📱</i><div><b>Diez dígitos</b><span>Bajamos del camión, te pedí tu número y me lo diste sin pensarlo.</span></div></div>
+  </div>
+
+  <details class="letra">
+    <summary>Leer la letra</summary>
+    <div class="versos">
+      <p><b>VERSO 1</b><br>Era un autobús con rumbo a Oaxaca,<br>de esos que se sacuden en cada curva de la sierra,<br>tú en la fila cuatro, yo en la fila siete,<br>yo mirando la ventana y en la ventana tu reflejo.</p>
+      <p>Seis horas de carretera ensayando un "hola",<br>seis horas de cobarde con la frase en la garganta,<br>pasamos Monte Albán, pasamos por Santo Domingo,<br>y yo, que hablo de todo, ese día me quedé callado.</p>
+      <p><b>PRE-CORO</b><br>Y me decía: "ahora, ahora o nunca",<br>pero el nunca iba ganando kilómetro a kilómetro…</p>
+      <p class="coro"><b>CORO</b><br>Y bajamos del camión,<br>se me escapó del pecho el corazón,<br>te pedí tu número sin anestesia<br>y me lo diste sin pensarlo, sin pedir explicación.<br>Diez dígitos, Xóchitl,<br>diez números que me cambiaron la vida,<br>fui a Oaxaca por un mezcal y unas tlayudas<br>y volví con la mujer de mi vida.</p>
+      <p><b>VERSO 2</b><br>Hoy conozco tus manías y me las sé de memoria,<br>la escoba es tu bandera y el cloro tu perfume,<br>si una mota de polvo se atreve a quedarse en la mesa,<br>la persigues como si debiera la renta.</p>
+      <p>Me has hecho quitarme los zapatos en la puerta,<br>me has corrido de la cocina por mojar la estufa,<br>tu casa brilla tanto que me da miedo pisarla,<br>pero lo que más brilla es cómo me miras.</p>
+      <p><b>PRE-CORO</b><br>Y yo, que fui un desorden con patas,<br>encontré el orden en tus manos…</p>
+      <p class="coro"><b>CORO</b><br>Porque bajamos del camión,<br>se me escapó del pecho el corazón,<br>te pedí tu número sin anestesia<br>y me lo diste sin pensarlo, sin pedir explicación.<br>Diez dígitos, Xóchitl,<br>diez números que me cambiaron la vida,<br>fui a Oaxaca por un mezcal y unas tlayudas<br>y volví con la mujer de mi vida.</p>
+      <p><b>PUENTE</b><br><em>Trabajas como si el día tuviera treinta horas,<br>y todavía te sobra tiempo para ayudar a cualquiera,<br>le prestas la mano al vecino, al amigo, al extraño,<br>y luego me preguntas a mí si estoy cansado.<br>Si el amor tuviera nombre de flor, se llamaría como tú,<br>porque Xóchitl significa flor,<br>y tú floreciste en mi camino a mitad de la sierra.</em></p>
+      <p class="coro"><b>CORO FINAL</b><br>Y bajamos del camión<br>y la vida dio la vuelta en esa estación,<br>hay quien dice que el destino no existe,<br>pero yo tengo diez dígitos que dicen lo contrario.<br>Xóchitl Ayala,<br>la que limpia hasta el alma,<br>fui a Oaxaca de excursión<br>y regresé con la casa del corazón.</p>
+      <p><em>Y todavía no sé qué fue más difícil:<br>pedirte el número…<br>o que me dejes entrar a la sala con zapatos.</em></p>
+    </div>
+  </details>
+
+  <section class="amo">
+    <span class="latido" aria-hidden="true">❤️</span>
+    <h3>Te amo, Xóchitl</h3>
+    <p>Gracias por decir que sí aquella tarde, al bajar del camión. Desde entonces, cada día contigo es mi viaje favorito.</p>
+    <p class="firma">— El de la fila siete 💛</p>
+  </section>
+
+  <footer>Xóchitl significa flor 🌺<small>y tú floreciste en mi camino</small></footer>
+</main>
+
+<script>
+  // Papel picado: banderitas de colores que llenan el ancho
+  (function () {
+    var c = ['#d6336c', '#f2a531', '#2a9d8f', '#8e44ad', '#e76f51'];
+    var band = document.querySelector('.picado');
+    var n = Math.ceil(window.innerWidth / 92) + 1, html = '';
+    for (var k = 0; k < n; k++) {
+      var col = c[k % c.length];
+      html += '<svg viewBox="0 0 92 74"><path d="M0 0h92v4H0z" fill="#b99"/>' +
+        '<path d="M6 4h80v52l-8 8-8-8-8 8-8-8-8 8-8-8-8 8-8-8-8 8-8-8z" fill="' + col + '"/>' +
+        '<g fill="#fff8ef"><circle cx="46" cy="24" r="7"/><path d="M46 12l3 6h-6z"/><path d="M46 36l3-6h-6z"/>' +
+        '<path d="M34 24l6-3v6z"/><path d="M58 24l-6-3v6z"/><rect x="16" y="14" width="8" height="8" rx="2" transform="rotate(45 20 18)"/>' +
+        '<rect x="68" y="14" width="8" height="8" rx="2" transform="rotate(45 72 18)"/><circle cx="20" cy="42" r="3"/><circle cx="72" cy="42" r="3"/><circle cx="46" cy="46" r="3"/></g></svg>';
+    }
+    band.innerHTML = html;
+  })();
+  // El reproductor se acomoda a 520 px; en pantallas más chicas se reduce completo
+  (function () {
+    var p = document.querySelector('.player'), i = p.querySelector('.in');
+    function ajustar() { var s = Math.min(1, p.clientWidth / 520); i.style.transform = 'scale(' + s + ')'; p.style.height = (192 * s) + 'px'; }
+    ajustar(); window.addEventListener('resize', ajustar);
+  })();
+  // Flores que caen unos segundos al abrir
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var f = ['🌺', '🌼', '🌸', '💛'], n = 0;
+    var t = setInterval(function () {
+      var e = document.createElement('span');
+      e.className = 'flor'; e.textContent = f[n % f.length];
+      e.style.left = Math.random() * 100 + 'vw';
+      e.style.animationDuration = (5 + Math.random() * 3) + 's';
+      document.body.appendChild(e);
+      setTimeout(function () { e.remove(); }, 8500);
+      if (++n > 24) clearInterval(t);
+    }, 300);
+  })();
+</script>
+</body>
+</html>
