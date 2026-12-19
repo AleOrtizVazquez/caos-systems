@@ -1,0 +1,58 @@
+CAJITA · por CAOS Systems
+=========================
+
+Página pública y gratis: cada quien hace su cajita, la comparte, sus amigos
+le dejan mensajes y fotos, y se abren el 25 de diciembre (00:00, hora del
+centro de México).
+
+ARCHIVOS
+--------
+index.html     La página completa.
+config.js      Aquí van los 2 datos de Supabase. Vacío = modo demo.
+supabase.sql   La base de datos. Se pega una vez en Supabase.
+portada.png    La imagen que sale al mandar el enlace por WhatsApp/Facebook.
+
+PROBARLA YA (MODO DEMO)
+-----------------------
+Mientras config.js esté vacío, la página funciona sola en tu navegador:
+puedes crear cajitas, dejar regalos y usar el botón "Adelantar a Navidad"
+de la barra amarilla para ver cómo se abren. Nada se guarda en internet.
+
+PONERLA EN LÍNEA (unos 10 minutos)
+----------------------------------
+1. Entra a https://supabase.com y crea una cuenta (es gratis).
+2. "New project": ponle de nombre "cajita", inventa una contraseña y en
+   región elige la más cercana (por ejemplo East US). Espera a que termine.
+3. En el menú de la izquierda: SQL Editor > New query. Pega TODO el
+   contenido de supabase.sql y presiona Run. Debe decir "Success".
+4. Ve a Project Settings > API (o "Data API" / "API Keys") y copia:
+     - Project URL           ->  supabaseUrl  en config.js
+     - anon / publishable key ->  supabaseKey en config.js
+   (Esa llave es pública a propósito. NUNCA pongas la "service_role"/"secret".)
+5. Sube la carpeta cajita al repositorio caos-systems de GitHub, como las
+   otras páginas. Vercel la publica sola en:
+       https://caos-systems.vercel.app/cajita/
+6. Pruébala: crea una cajita desde tu celular y deja un regalo desde otro.
+   La barra amarilla de "Modo demo" ya no debe aparecer.
+
+IMPORTANTE
+----------
+- Tu copia local del repositorio y la de GitHub van diferentes (tienes 5
+  cambios que no están en GitHub y GitHub tiene 9 que no tienes). Antes de
+  subir con git, sincroniza; o súbela desde la web de GitHub con
+  "Add file > Upload files" como has hecho antes.
+- Supabase gratis aguanta de sobra para esto (500 MB de base y 1 GB de
+  fotos). Si un proyecto gratis pasa 7 días sin uso, Supabase lo pausa:
+  después de enero, entra a reactivarlo cuando lo vuelvas a usar.
+- Para ver cuántas cajitas y regalos hay: Supabase > SQL Editor:
+      select count(*) as cajitas, (select count(*) from regalos) as regalos from cajitas;
+
+CÓMO ESTÁ PROTEGIDA
+-------------------
+- Nadie puede leer las tablas directamente; todo pasa por funciones.
+- Antes del 25, ni el dueño ve el contenido: solo cuántos regalos hay.
+- Los mensajes y fotos solo se los entrega el servidor al dueño, con su
+  código, y después de la fecha. Los visitantes nunca los ven.
+- El dueño puede esconder un regalo que no le guste.
+- Máximo 300 regalos por cajita, 600 letras por mensaje y fotos de 1.5 MB
+  (la página las reduce sola antes de subirlas).

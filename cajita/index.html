@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#080d19">
+  <title>Cajita 🎁 Déjame un regalo · por CAOS Systems</title>
+  <meta name="description" content="Haz tu cajita gratis: tus amigos te dejan mensajes y fotos y tú los abres el 25 de diciembre. Por CAOS Systems.">
+  <meta property="og:title" content="🎁 Déjame un regalo en mi Cajita">
+  <meta property="og:description" content="Un mensaje, una foto, lo que quieras. Se abre el 25 de diciembre. Haz la tuya gratis.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://caos-systems.vercel.app/cajita/portada.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="config.js"></script>
+  <style>
+    :root {
+      --bg: #080d19;
+      --bg-2: #0d1830;
+      --surface: #101b2e;
+      --surface-2: #15233a;
+      --cyan: #55e6d1;
+      --blue: #628bff;
+      --red: #ff5a5f;
+      --gold: #ffd166;
+      --green: #2fb36d;
+      --text: #f4f7ff;
+      --muted: #9aa8bf;
+      --border: rgba(255,255,255,.10);
+      --gradient: linear-gradient(110deg, #55e6d1, #628bff);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% -10%, rgba(98,139,255,.22), transparent 55%),
+        radial-gradient(ellipse at 10% 100%, rgba(85,230,209,.08), transparent 45%),
+        var(--bg);
+      background-attachment: fixed;
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    button, input, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    #nieve { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .wrap { position: relative; z-index: 1; width: min(560px, calc(100% - 32px)); margin-inline: auto; }
+
+    /* ---------- encabezado ---------- */
+    .top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0 6px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-icono { font-size: 28px; line-height: 1; filter: drop-shadow(0 4px 12px rgba(255,90,95,.35)); }
+    .logo-nombre { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -.5px; }
+    .logo-por { display: block; font-size: 10px; letter-spacing: 1.6px; color: var(--muted); text-transform: uppercase; margin-top: -3px; }
+    .top-link { font-size: 13px; color: var(--muted); text-decoration: none; padding: 8px 12px; border: 1px solid var(--border); border-radius: 999px; background: rgba(255,255,255,.03); }
+    .top-link:hover { color: var(--cyan); border-color: rgba(85,230,209,.4); }
+
+    /* ---------- textos ---------- */
+    h1, h2, h3 { font-family: "Space Grotesk", sans-serif; letter-spacing: -1px; line-height: 1.12; }
+    h1 { font-size: clamp(34px, 9vw, 50px); font-weight: 700; margin: 18px 0 12px; }
+    h2 { font-size: clamp(24px, 6vw, 30px); font-weight: 600; }
+    h3 { font-size: 18px; font-weight: 600; letter-spacing: -.3px; }
+    .grad { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .rojo { color: var(--red); }
+    .sub { color: #b7c3d6; font-size: 16px; }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+    .center { text-align: center; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .3px;
+      color: #b4f5e9; background: rgba(85,230,209,.07); border: 1px solid rgba(85,230,209,.22); }
+
+    /* ---------- botones y formularios ---------- */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 13px 22px; border-radius: 14px;
+      font-weight: 700; font-size: 16px; border: 1px solid transparent; text-decoration: none; transition: transform .2s, box-shadow .2s, background .2s; }
+    .btn:active { transform: scale(.97); }
+    .btn-main { background: var(--gradient); color: #07121d; box-shadow: 0 10px 30px rgba(85,230,209,.18); }
+    .btn-main:hover { box-shadow: 0 14px 38px rgba(85,230,209,.3); }
+    .btn-rojo { background: linear-gradient(110deg, #ff5a5f, #ff8a5b); color: #fff; box-shadow: 0 10px 30px rgba(255,90,95,.25); }
+    .btn-sec { background: rgba(255,255,255,.04); border-color: var(--border); color: var(--text); }
+    .btn-sec:hover { border-color: rgba(85,230,209,.45); background: rgba(85,230,209,.06); }
+    .btn-wa { background: #25d366; color: #062b14; }
+    .btn-block { width: 100%; }
+    .btn[disabled] { opacity: .6; pointer-events: none; }
+    .btn-link { background: none; border: 0; color: var(--cyan); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding: 4px; }
+    .botones { display: grid; gap: 10px; }
+    .botones.dos { grid-template-columns: 1fr 1fr; }
+    label { display: block; font-size: 14px; font-weight: 700; margin: 16px 0 6px; }
+    label .opc { font-weight: 400; color: var(--muted); }
+    .input { width: 100%; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid var(--border); outline: none; font-size: 16px; transition: border-color .2s, background .2s; }
+    .input:focus { border-color: rgba(85,230,209,.6); background: rgba(85,230,209,.04); }
+    textarea.input { min-height: 130px; resize: vertical; }
+    .contador { text-align: right; font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .error { color: #ff9a9d; font-size: 14px; margin-top: 10px; min-height: 1px; }
+
+    .card { background: linear-gradient(180deg, rgba(21,35,58,.85), rgba(16,27,46,.85)); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .card + .card { margin-top: 14px; }
+    .stack > * + * { margin-top: 14px; }
+    section { margin-top: 26px; }
+
+    /* ---------- escena: árbol + regalos ---------- */
+    .escena { position: relative; width: min(330px, 86vw); margin: 10px auto 0; }
+    .arbol { display: block; width: 100%; height: auto; filter: drop-shadow(0 20px 40px rgba(47,179,109,.18)); }
+    .arbol .luz { animation: brillo 2.4s ease-in-out infinite; }
+    .arbol .luz:nth-of-type(2n) { animation-delay: .8s; }
+    .arbol .luz:nth-of-type(3n) { animation-delay: 1.6s; }
+    .arbol .estrella { transform-origin: 150px 34px; animation: estrella 3s ease-in-out infinite; }
+    @keyframes brillo { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+    @keyframes estrella { 0%,100% { transform: scale(1); filter: drop-shadow(0 0 4px #ffd166); } 50% { transform: scale(1.12); filter: drop-shadow(0 0 14px #ffd166); } }
+    .pila { position: absolute; left: -6%; right: -6%; bottom: -4px; display: flex; flex-wrap: wrap-reverse; justify-content: center; align-items: flex-end; gap: 2px 4px; padding: 0 4px; }
+    .suelo { height: 18px; margin: -6px auto 0; width: min(380px, 94vw); border-radius: 50%; background: radial-gradient(ellipse, rgba(255,255,255,.18), transparent 70%); }
+    .mas { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 14px; padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid var(--border); align-self: center; }
+
+    .gift { --c: #e5484d; --l: #ffd166; --w: 42px; position: relative; width: var(--w); height: calc(var(--w) * .82); margin-top: calc(var(--w) * .34);
+      background: var(--c); border-radius: 5px; box-shadow: inset 0 -6px 0 rgba(0,0,0,.16), 0 6px 14px rgba(0,0,0,.3); flex: none; }
+    .gift::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 18%; transform: translateX(-50%); background: var(--l); }
+    .gift .tapa { position: absolute; left: -7%; right: -7%; top: -22%; height: 28%; background: var(--c); filter: brightness(1.12); border-radius: 4px; box-shadow: 0 3px 0 rgba(0,0,0,.15); transition: transform .5s cubic-bezier(.2,.9,.3,1.4), opacity .5s; }
+    .gift .tapa::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 17%; transform: translateX(-50%); background: var(--l); }
+    .gift .mono { position: absolute; left: 50%; top: -22%; width: 0; height: 0; transition: transform .5s, opacity .5s; }
+    .gift .mono::before, .gift .mono::after { content: ""; position: absolute; bottom: 0; width: calc(var(--w) * .3); height: calc(var(--w) * .2); border: calc(var(--w) * .065) solid var(--l); border-radius: 50%; }
+    .gift .mono::before { right: -2px; transform: rotate(-28deg); transform-origin: right bottom; }
+    .gift .mono::after { left: -2px; transform: rotate(28deg); transform-origin: left bottom; }
+    .gift.g1 { --w: 36px; } .gift.g2 { --w: 48px; }
+    .gift.nuevo { animation: caer .9s cubic-bezier(.3,1.4,.5,1) both; }
+    @keyframes caer { from { transform: translateY(-260px) rotate(-14deg); opacity: 0; } 60% { opacity: 1; } to { transform: none; } }
+
+    /* ---------- contador ---------- */
+    .cuenta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    .cuenta div { background: rgba(255,255,255,.05); border: 1px solid var(--border); border-radius: 14px; padding: 10px 4px; text-align: center; }
+    .cuenta b { display: block; font-family: "Space Grotesk", sans-serif; font-size: 28px; line-height: 1.1; }
+    .cuenta span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ---------- enlaces y códigos ---------- */
+    .copiable { display: flex; gap: 8px; align-items: stretch; }
+    .copiable .valor { flex: 1; min-width: 0; padding: 13px 14px; border-radius: 12px; background: rgba(0,0,0,.25); border: 1px dashed rgba(85,230,209,.35); font-size: 14px; overflow-wrap: anywhere; }
+    .copiable .btn { min-height: 0; padding: 10px 14px; font-size: 14px; }
+    .codigo { font-family: "Space Grotesk", monospace; font-size: 30px; letter-spacing: 4px; font-weight: 700; text-align: center; }
+    .aviso { border-color: rgba(255,209,102,.4); background: linear-gradient(180deg, rgba(255,209,102,.10), rgba(255,209,102,.03)); }
+
+    /* ---------- pasos ---------- */
+    .pasos { display: grid; gap: 10px; }
+    .paso { display: flex; gap: 14px; align-items: flex-start; }
+    .paso .n { flex: none; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; background: rgba(255,255,255,.06); border: 1px solid var(--border); }
+
+    /* ---------- abrir regalos ---------- */
+    .mesa { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 26px 12px; padding-top: 14px; }
+    .mesa button { background: none; border: 0; display: grid; justify-items: center; gap: 10px; padding: 8px 0; }
+    .mesa .gift { --w: 70px; }
+    .mesa .etq { font-size: 12px; color: var(--muted); max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mesa .abierto .gift { opacity: .45; }
+    .mesa .abierto .gift .tapa { transform: translateY(-14px) rotate(-12deg); }
+    .gift.abriendo { animation: sacudir .55s ease-in-out 2; }
+    .gift.abriendo .tapa { transition-delay: .9s; transform: translateY(-60px) rotate(-30deg); opacity: 0; }
+    .gift.abriendo .mono { transition-delay: .9s; transform: translateY(-60px); opacity: 0; }
+    @keyframes sacudir { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-9deg) scale(1.05); } 75% { transform: rotate(9deg) scale(1.05); } }
+
+    /* ---------- ventana (modal) ---------- */
+    .velo { position: fixed; inset: 0; z-index: 50; background: rgba(4,8,16,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      display: flex; align-items: flex-end; justify-content: center; animation: aparecer .25s ease both; }
+    @media (min-width: 640px) { .velo { align-items: center; } }
+    .ventana { width: min(520px, 100%); max-height: 92vh; overflow-y: auto; background: linear-gradient(180deg, #16243d, #0f1a2d); border: 1px solid var(--border);
+      border-radius: 24px 24px 0 0; padding: 22px 20px calc(22px + env(safe-area-inset-bottom)); animation: subir .35s cubic-bezier(.2,.9,.3,1) both; }
+    @media (min-width: 640px) { .ventana { border-radius: 24px; } }
+    .ventana-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .cerrar { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,.04); font-size: 20px; flex: none; }
+    @keyframes aparecer { from { opacity: 0; } }
+    @keyframes subir { from { transform: translateY(40px); opacity: 0; } }
+
+    .carta { background: #fffaf0; color: #2a2118; border-radius: 18px; padding: 22px 20px; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,.35);
+      background-image: repeating-linear-gradient(180deg, transparent 0 31px, rgba(180,140,90,.16) 31px 32px); animation: carta .6s cubic-bezier(.2,.9,.3,1.3) both; }
+    @keyframes carta { from { transform: scale(.6) rotate(-4deg); opacity: 0; } }
+    .carta .de { font-family: "Space Grotesk", sans-serif; font-weight: 700; color: #c2272d; font-size: 14px; letter-spacing: .5px; text-transform: uppercase; }
+    .carta .texto { font-size: 18px; line-height: 1.75; margin-top: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .carta img { display: block; width: 100%; border-radius: 12px; margin-top: 14px; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+
+    .envolturas { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+    .envolturas label { margin: 0; cursor: pointer; }
+    .envolturas input { position: absolute; opacity: 0; pointer-events: none; }
+    .envolturas .gift { --w: min(34px, 7.5vw); margin-inline: auto; margin-top: 12px; transition: transform .2s; }
+    .envolturas .op { display: block; padding: 6px 2px 8px; border-radius: 12px; border: 2px solid transparent; }
+    .envolturas input:checked + .op { border-color: var(--cyan); background: rgba(85,230,209,.08); }
+    .envolturas input:checked + .op .gift { transform: translateY(-3px) scale(1.06); }
+    .envolturas input:focus-visible + .op { outline: 2px solid var(--blue); }
+    .foto-prev { position: relative; margin-top: 8px; }
+    .foto-prev img { width: 100%; max-height: 260px; object-fit: cover; border-radius: 14px; display: block; }
+    .foto-prev button { position: absolute; top: 8px; right: 8px; }
+    .subir-foto { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px; border-radius: 14px; border: 1px dashed rgba(255,255,255,.22); background: rgba(255,255,255,.03); cursor: pointer; font-weight: 600; color: #c9d4e6; }
+    .subir-foto input { display: none; }
+
+    /* ---------- marca CAOS ---------- */
+    .caos { margin: 40px 0 0; padding: 24px 20px; border-radius: var(--radius); border: 1px solid rgba(98,139,255,.25);
+      background: linear-gradient(135deg, rgba(85,230,209,.08), rgba(98,139,255,.10)); text-align: center; }
+    .caos img { display: block; width: 150px; height: auto; border-radius: 12px; margin: 0 auto 12px; }
+    .caos .redes { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .caos .redes .btn { min-height: 44px; font-size: 14px; padding: 10px 16px; }
+    footer { text-align: center; color: var(--muted); font-size: 12px; padding: 22px 0 calc(28px + env(safe-area-inset-bottom)); }
+    footer a { color: var(--cyan); text-decoration: none; }
+
+    .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 80; background: #f4f7ff; color: #07121d;
+      padding: 12px 18px; border-radius: 999px; font-weight: 700; font-size: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.4); animation: subir .3s both; }
+    .demo { position: relative; z-index: 2; background: rgba(255,209,102,.12); border-bottom: 1px solid rgba(255,209,102,.3); color: #ffe3a3; font-size: 12px; text-align: center; padding: 7px 12px; }
+    .demo button { background: none; border: 0; color: #fff; text-decoration: underline; font-weight: 700; margin-left: 6px; }
+    .cargando { padding: 120px 0; text-align: center; color: var(--muted); }
+    .cargando .gift { margin: 0 auto 18px; animation: sacudir 1s ease-in-out infinite; }
+    .confeti { position: fixed; top: -20px; z-index: 90; width: 10px; height: 14px; border-radius: 2px; pointer-events: none; animation: confeti linear forwards; }
+    @keyframes confeti { to { transform: translateY(110vh) rotate(720deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="nieve" aria-hidden="true"></canvas>
+  <div id="demo"></div>
+  <div class="wrap">
+    <header class="top">
+      <a class="logo" href="./" data-nav>
+        <span class="logo-icono">🎁</span>
+        <span><span class="logo-nombre">Cajita</span><span class="logo-por">por CAOS Systems</span></span>
+      </a>
+      <a class="top-link" id="topLink" href="./" data-nav>Crear la mía</a>
+    </header>
+    <main id="app"><div class="cargando"><div class="gift"><span class="tapa"></span><span class="mono"></span></div>Cargando…</div></main>
+    <aside class="caos" id="caos"></aside>
+    <footer id="pie"></footer>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================
+     Configuración y datos fijos
+     ========================================================= */
+  const CFG = Object.assign({
+    supabaseUrl: '', supabaseKey: '',
+    sitio: 'https://caos-systems.vercel.app',
+    tiktok: 'https://www.tiktok.com/@caos.systems',
+    usuarioRedes: '@caos.systems',
+    whatsapp: '525611962338',
+  }, window.CAJITA_CONFIG || {});
+  CFG.supabaseUrl = (CFG.supabaseUrl || '').replace(/\/+$/, '');
+  const DEMO = !CFG.supabaseUrl || !CFG.supabaseKey;
+  const BUCKET = 'cajita-fotos';
+
+  const ENV = [
+    { c: '#e5484d', l: '#ffd166', n: 'Rojo' },
+    { c: '#2fb36d', l: '#fff1cf', n: 'Verde' },
+    { c: '#f0b429', l: '#c2272d', n: 'Dorado' },
+    { c: '#628bff', l: '#ffffff', n: 'Azul' },
+    { c: '#ff7eb6', l: '#ffffff', n: 'Rosa' },
+    { c: '#55e6d1', l: '#3a5bd9', n: 'Cian' },
+  ];
+  const ERRORES = {
+    nombre_invalido: 'Escribe un nombre de máximo 40 letras.',
+    codigo_invalido: 'Ese código no existe. Revisa que esté bien escrito.',
+    cajita_no_existe: 'Esta cajita ya no existe.',
+    mensaje_invalido: 'Escribe tu mensaje (máximo 600 letras).',
+    cajita_llena: '¡Esta cajita ya está llena! Tiene 300 regalos 🎉',
+  };
+
+  const $ = (s, el = document) => el.querySelector(s);
+  const app = $('#app');
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const base = () => location.origin + location.pathname.replace(/index\.html$/, '');
+  const enlaceCajita = (id) => base() + '?c=' + encodeURIComponent(id);
+  const enlaceCorto = (id) => enlaceCajita(id).replace(/^https?:\/\//, '');
+  const plural = (n, uno, varios) => n === 1 ? uno : varios;
+
+  /* =========================================================
+     Mis cajitas (las que creé en este celular)
+     ========================================================= */
+  const mias = {
+    todas() { try { return JSON.parse(localStorage.getItem('cajita-mias')) || []; } catch { return []; } },
+    guardar(c) {
+      const l = mias.todas().filter((x) => x.id !== c.id);
+      l.unshift({ id: c.id, codigo: c.codigo, nombre: c.nombre });
+      localStorage.setItem('cajita-mias', JSON.stringify(l.slice(0, 10)));
+    },
+    de(id) { return mias.todas().find((x) => x.id === id); },
+    quitar(id) { localStorage.setItem('cajita-mias', JSON.stringify(mias.todas().filter((x) => x.id !== id))); },
+  };
+  const abiertos = {
+    get(id) { try { return new Set(JSON.parse(localStorage.getItem('cajita-abiertos-' + id)) || []); } catch { return new Set(); } },
+    add(id, rid) { const s = abiertos.get(id); s.add(rid); localStorage.setItem('cajita-abiertos-' + id, JSON.stringify([...s])); },
+  };
+
+  /* =========================================================
+     Servidor (Supabase) o modo demo (solo este navegador)
+     ========================================================= */
+  async function api(fn, args) {
+    if (DEMO) return demo[fn](args);
+    let r;
+    try {
+      r = await fetch(`${CFG.supabaseUrl}/rest/v1/rpc/${fn}`, {
+        method: 'POST',
+        headers: { apikey: CFG.supabaseKey, Authorization: 'Bearer ' + CFG.supabaseKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify(args),
+      });
+    } catch { throw new Error('Sin conexión. Revisa tu internet e intenta de nuevo.'); }
+    const data = await r.json().catch(() => null);
+    if (!r.ok) throw new Error(ERRORES[data?.message] || 'Algo salió mal. Intenta de nuevo.');
+    return data;
+  }
+
+  function uuid() {
+    if (crypto.randomUUID) return crypto.randomUUID();
+    const b = crypto.getRandomValues(new Uint8Array(16));
+    b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+    const h = [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
+    return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+  }
+
+  async function subirFoto(blob) {
+    const nombre = uuid() + '.jpg';
+    if (DEMO) {
+      const url = await new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(blob); });
+      try { localStorage.setItem('cajita-demo-foto-' + nombre, url); } catch { throw new Error('En modo demo la foto no cupo en el navegador. Prueba con otra más pequeña.'); }
+      return nombre;
+    }
+    let r;
+    try {
+      r = await fetch(`${CFG.supabaseUrl}/storage/v1/object/${BUCKET}/${nombre}`, {
+        method: 'POST',
+        headers: { apikey: CFG.supabaseKey, Authorization: 'Bearer ' + CFG.supabaseKey, 'Content-Type': 'image/jpeg', 'x-upsert': 'false' },
+        body: blob,
+      });
+    } catch { throw new Error('No se pudo subir la foto. Revisa tu internet.'); }
+    if (!r.ok) throw new Error('No se pudo subir la foto. Intenta con otra.');
+    return nombre;
+  }
+  function fotoUrl(nombre) {
+    if (!/^[0-9a-f-]{36}\.jpg$/.test(nombre || '')) return '';
+    if (DEMO) return localStorage.getItem('cajita-demo-foto-' + nombre) || '';
+    return `${CFG.supabaseUrl}/storage/v1/object/public/${BUCKET}/${nombre}`;
+  }
+
+  // Misma lógica que supabase.sql, pero guardada en este navegador.
+  const demo = (() => {
+    const leer = () => { try { return JSON.parse(localStorage.getItem('cajita-demo')) || { cajitas: {}, regalos: [] }; } catch { return { cajitas: {}, regalos: [] }; } };
+    const escribir = (d) => localStorage.setItem('cajita-demo', JSON.stringify(d));
+    const azar = (alf, n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => alf[b % alf.length]).join('');
+    const limpio = (c) => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const fallo = (k) => { throw new Error(ERRORES[k] || 'Algo salió mal.'); };
+    function json(d, id, contenido) {
+      const c = d.cajitas[id]; if (!c) return null;
+      const ahora = new Date();
+      const abierta = ahora >= new Date(c.abre_en);
+      const rs = d.regalos.filter((r) => r.cajita_id === id && !r.oculto);
+      return {
+        id, nombre: c.nombre, abre_en: c.abre_en, abierta, ahora: ahora.toISOString(), total: rs.length,
+        regalos: rs.map((r) => contenido && abierta ? { id: r.id, envoltura: r.envoltura, de: r.de, mensaje: r.mensaje, foto: r.foto, creado: r.creado } : { envoltura: r.envoltura }),
+      };
+    }
+    const porCodigo = (d, codigo) => Object.keys(d.cajitas).find((k) => d.cajitas[k].codigo === limpio(codigo));
+    return {
+      crear_cajita({ p_nombre }) {
+        const nombre = String(p_nombre || '').trim();
+        if (!nombre || nombre.length > 40) fallo('nombre_invalido');
+        const d = leer();
+        const y = new Date().getUTCFullYear();
+        let abre = Date.UTC(y, 11, 25, 6);
+        if (Date.now() >= abre + 864e5) abre = Date.UTC(y + 1, 11, 25, 6);
+        let id; do { id = azar('abcdefghjkmnpqrstuvwxyz23456789', 6); } while (d.cajitas[id]);
+        const codigo = azar('ABCDEFGHJKMNPQRSTUVWXYZ23456789', 8);
+        d.cajitas[id] = { nombre, codigo, abre_en: new Date(abre).toISOString() };
+        escribir(d);
+        return { id, codigo: codigo.slice(0, 4) + '-' + codigo.slice(4) };
+      },
+      ver_cajita({ p_id }) { return json(leer(), String(p_id || '').trim().toLowerCase(), false); },
+      abrir_cajita({ p_codigo }) { const d = leer(); const id = porCodigo(d, p_codigo); if (!id) fallo('codigo_invalido'); return json(d, id, true); },
+      dejar_regalo({ p_id, p_de, p_mensaje, p_foto, p_envoltura }) {
+        const d = leer(); const id = String(p_id || '').trim().toLowerCase();
+        if (!d.cajitas[id]) fallo('cajita_no_existe');
+        const mensaje = String(p_mensaje || '').trim(); const de = String(p_de || '').trim() || null;
+        if (!mensaje || mensaje.length > 600) fallo('mensaje_invalido');
+        if (de && de.length > 40) fallo('nombre_invalido');
+        const total = d.regalos.filter((r) => r.cajita_id === id).length;
+        if (total >= 300) fallo('cajita_llena');
+        d.regalos.push({ id: uuid(), cajita_id: id, de, mensaje, foto: p_foto || null, envoltura: Math.max(0, Math.min(5, p_envoltura | 0)), oculto: false, creado: new Date().toISOString() });
+        escribir(d);
+        return { total: total + 1 };
+      },
+      ocultar_regalo({ p_codigo, p_regalo }) {
+        const d = leer(); const id = porCodigo(d, p_codigo); if (!id) fallo('codigo_invalido');
+        const r = d.regalos.find((x) => x.id === p_regalo && x.cajita_id === id); if (r) r.oculto = true;
+        escribir(d); return json(d, id, true);
+      },
+      adelantar() { const d = leer(); for (const k in d.cajitas) d.cajitas[k].abre_en = new Date(Date.now() - 1000).toISOString(); escribir(d); },
+    };
+  })();
+
+  /* =========================================================
+     Piezas visuales
+     ========================================================= */
+  function regaloHTML(env, clase = '') {
+    const v = ENV[env] || ENV[0];
+    return `<div class="gift ${clase}" style="--c:${v.c};--l:${v.l}"><span class="tapa"></span><span class="mono"></span></div>`;
+  }
+
+  const ARBOL_SVG = `
+    <svg class="arbol" viewBox="0 0 300 330" aria-hidden="true">
+      <defs>
+        <linearGradient id="hoja" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43d98a"/><stop offset="1" stop-color="#14713f"/></linearGradient>
+        <linearGradient id="hoja2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38c77b"/><stop offset="1" stop-color="#0f5e33"/></linearGradient>
+      </defs>
+      <rect x="134" y="272" width="32" height="44" rx="5" fill="#7a4a2a"/>
+      <path d="M150 128 L270 284 Q150 300 30 284 Z" fill="url(#hoja2)"/>
+      <path d="M150 78 L240 206 Q150 220 60 206 Z" fill="url(#hoja)"/>
+      <path d="M150 36 L210 132 Q150 144 90 132 Z" fill="url(#hoja)"/>
+      <path d="M96 128 Q150 150 206 120" stroke="#ffd166" stroke-width="3" fill="none" opacity=".7"/>
+      <path d="M66 200 Q150 232 236 194" stroke="#ffd166" stroke-width="3" fill="none" opacity=".7"/>
+      <path d="M40 278 Q150 308 262 270" stroke="#ffd166" stroke-width="3" fill="none" opacity=".7"/>
+      <circle class="luz" cx="122" cy="98" r="6" fill="#ff5a5f"/>
+      <circle class="luz" cx="176" cy="110" r="6" fill="#55e6d1"/>
+      <circle class="luz" cx="150" cy="80" r="5" fill="#ffd166"/>
+      <circle class="luz" cx="100" cy="172" r="7" fill="#628bff"/>
+      <circle class="luz" cx="150" cy="160" r="6" fill="#ff5a5f"/>
+      <circle class="luz" cx="200" cy="180" r="7" fill="#ffd166"/>
+      <circle class="luz" cx="82" cy="250" r="7" fill="#ffd166"/>
+      <circle class="luz" cx="130" cy="232" r="6" fill="#55e6d1"/>
+      <circle class="luz" cx="182" cy="244" r="7" fill="#ff5a5f"/>
+      <circle class="luz" cx="228" cy="258" r="6" fill="#628bff"/>
+      <polygon class="estrella" fill="#ffd166" points="150,16 154.4,27.9 167.1,28.4 157.1,36.3 160.6,48.6 150,41.5 139.4,48.6 142.9,36.3 132.9,28.4 145.6,27.9"/>
+    </svg>`;
+
+  function escenaHTML(regalos, total, nuevo = false) {
+    const max = 21;
+    const vis = regalos.slice(-max);
+    const extra = total - vis.length;
+    const gifts = vis.map((r, i) => regaloHTML(r.envoltura, 'g' + ((i * 7) % 3) + (nuevo && i === vis.length - 1 ? ' nuevo' : ''))).join('');
+    return `<div class="escena">${ARBOL_SVG}<div class="pila">${gifts}${extra > 0 ? `<div class="mas">+${extra}</div>` : ''}</div></div><div class="suelo"></div>`;
+  }
+
+  function fechaBonita(iso) {
+    return new Date(iso).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', timeZone: 'America/Mexico_City' });
+  }
+
+  let reloj = null;
+  function iniciarCuenta(el, abreEn, desfase, alLlegar) {
+    const meta = new Date(abreEn).getTime();
+    const pinta = () => {
+      let s = Math.max(0, Math.floor((meta - (Date.now() + desfase)) / 1000));
+      if (s === 0) { clearInterval(reloj); alLlegar && alLlegar(); return; }
+      const d = Math.floor(s / 86400); s %= 86400;
+      const h = Math.floor(s / 3600); s %= 3600;
+      const m = Math.floor(s / 60); s %= 60;
+      el.innerHTML = [[d, 'días'], [h, 'horas'], [m, 'min'], [s, 'seg']]
+        .map(([v, t]) => `<div><b>${String(v).padStart(2, '0')}</b><span>${t}</span></div>`).join('');
+    };
+    pinta();
+    reloj = setInterval(pinta, 1000);
+  }
+
+  function aviso(txt) {
+    document.querySelectorAll('.toast').forEach((t) => t.remove());
+    const t = document.createElement('div'); t.className = 'toast'; t.textContent = txt;
+    document.body.appendChild(t); setTimeout(() => t.remove(), 2400);
+  }
+  async function copiar(txt, msg = '¡Copiado!') {
+    try { await navigator.clipboard.writeText(txt); }
+    catch {
+      const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    aviso(msg);
+  }
+  function confeti() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const colores = ['#ff5a5f', '#ffd166', '#55e6d1', '#628bff', '#2fb36d', '#ff7eb6'];
+    for (let i = 0; i < 70; i++) {
+      const c = document.createElement('div'); c.className = 'confeti';
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.background = colores[i % colores.length];
+      c.style.animationDuration = 1.8 + Math.random() * 1.8 + 's';
+      c.style.animationDelay = Math.random() * .4 + 's';
+      document.body.appendChild(c); setTimeout(() => c.remove(), 4200);
+    }
+  }
+
+  function ventana(html, alCerrar) {
+    const v = document.createElement('div');
+    v.className = 'velo';
+    v.innerHTML = `<div class="ventana" role="dialog" aria-modal="true">${html}</div>`;
+    const cerrar = () => { v.remove(); document.removeEventListener('keydown', tecla); alCerrar && alCerrar(); };
+    const tecla = (e) => { if (e.key === 'Escape') cerrar(); };
+    v.addEventListener('click', (e) => { if (e.target === v || e.target.closest('[data-cerrar]')) cerrar(); });
+    document.addEventListener('keydown', tecla);
+    document.body.appendChild(v);
+    return { el: v, cerrar };
+  }
+
+  function ir(url) { history.pushState(null, '', url); render(); scrollTo(0, 0); }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-nav]');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault(); ir(a.getAttribute('href'));
+  });
+  addEventListener('popstate', render);
+
+  /* =========================================================
+     Compartir
+     ========================================================= */
+  function textoInvitacion(c) {
+    return `🎁 ¡Hice mi Cajita de Navidad! Déjame un regalo: un mensaje bonito, una foto o lo que quieras. No puedo verlos hasta el ${fechaBonita(c.abre_en)} 🎄\n👉 ${enlaceCajita(c.id)}`;
+  }
+  function waHref(texto) { return 'https://wa.me/?text=' + encodeURIComponent(texto); }
+
+  async function compartirImagen(blob, nombreArchivo, texto) {
+    const file = new File([blob], nombreArchivo, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], text: texto }); return; } catch (e) { if (e.name === 'AbortError') return; }
+    }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombreArchivo;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    aviso('Imagen descargada 📲');
+  }
+
+  /* Imagen vertical para historias (1080 × 1920) */
+  async function imagenHistoria(tipo, c) {
+    await document.fonts.ready.catch(() => {});
+    const W = 1080, H = 1920;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const x = cv.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#13244a'); g.addColorStop(.55, '#0b1529'); g.addColorStop(1, '#080d19');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const glow = x.createRadialGradient(W / 2, 980, 50, W / 2, 980, 700); glow.addColorStop(0, 'rgba(98,139,255,.28)'); glow.addColorStop(1, 'rgba(98,139,255,0)');
+    x.fillStyle = glow; x.fillRect(0, 0, W, H);
+    let semilla = 7; const rnd = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 160; i++) { x.globalAlpha = .25 + rnd() * .6; x.fillStyle = '#fff'; x.beginPath(); x.arc(rnd() * W, rnd() * H, 2 + rnd() * 5, 0, 7); x.fill(); }
+    x.globalAlpha = 1;
+
+    const F = (peso, tam, fam = 'Space Grotesk') => `${peso} ${tam}px "${fam}", system-ui, sans-serif`;
+    x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+
+    // marca arriba
+    x.font = F(700, 40); x.fillStyle = '#b4f5e9';
+    x.fillText('🎁  CAJITA', W / 2, 150);
+
+    const lineas = (txt, maxW) => {
+      const pal = txt.split(' '); const out = []; let l = '';
+      for (const p of pal) { const t = l ? l + ' ' + p : p; if (x.measureText(t).width > maxW && l) { out.push(l); l = p; } else l = t; }
+      if (l) out.push(l); return out;
+    };
+    const titulo = (txt, y, tam, color) => {
+      x.font = F(700, tam); x.fillStyle = color;
+      const ls = lineas(txt, W - 150); ls.forEach((l, i) => x.fillText(l, W / 2, y + i * tam * 1.1)); return y + ls.length * tam * 1.1;
+    };
+
+    let y;
+    if (tipo === 'invitar') {
+      y = titulo('Déjame un regalo', 300, 104, '#ffffff');
+      x.font = F(500, 46, 'DM Sans'); x.fillStyle = '#c7d3e8';
+      x.fillText(`Lo abro el ${fechaBonita(c.abre_en)} 🎄`, W / 2, y + 30);
+    } else {
+      y = titulo(`¡Me dejaron ${c.total} ${plural(c.total, 'regalo', 'regalos')}!`, 300, 100, '#ffffff');
+      x.font = F(500, 46, 'DM Sans'); x.fillStyle = '#c7d3e8';
+      x.fillText('Gracias por llenar mi cajita 💛', W / 2, y + 30);
+    }
+
+    // árbol
+    const s = 2.5, ox = W / 2 - 150 * s, oy = 640;
+    const P = (px, py) => [ox + px * s, oy + py * s];
+    const tri = (a, b, cc, col1, col2) => {
+      const gr = x.createLinearGradient(0, P(0, a[1])[1], 0, P(0, b[1])[1]); gr.addColorStop(0, col1); gr.addColorStop(1, col2);
+      x.fillStyle = gr; x.beginPath(); x.moveTo(...P(...a)); x.lineTo(...P(...b)); x.quadraticCurveTo(...P(150, b[1] + 15), ...P(...cc)); x.closePath(); x.fill();
+    };
+    x.fillStyle = '#7a4a2a'; x.fillRect(...P(134, 272), 32 * s, 44 * s);
+    tri([150, 128], [270, 284], [30, 284], '#38c77b', '#0f5e33');
+    tri([150, 78], [240, 206], [60, 206], '#43d98a', '#14713f');
+    tri([150, 36], [210, 132], [90, 132], '#43d98a', '#14713f');
+    [[122, 98, '#ff5a5f'], [176, 110, '#55e6d1'], [100, 172, '#628bff'], [150, 160, '#ff5a5f'], [200, 180, '#ffd166'], [82, 250, '#ffd166'], [130, 232, '#55e6d1'], [182, 244, '#ff5a5f'], [228, 258, '#628bff']]
+      .forEach(([a, b, col]) => { x.fillStyle = col; x.shadowColor = col; x.shadowBlur = 25; x.beginPath(); x.arc(...P(a, b), 7 * s, 0, 7); x.fill(); });
+    x.shadowBlur = 40; x.shadowColor = '#ffd166'; x.fillStyle = '#ffd166';
+    const est = [150, 16, 154.4, 27.9, 167.1, 28.4, 157.1, 36.3, 160.6, 48.6, 150, 41.5, 139.4, 48.6, 142.9, 36.3, 132.9, 28.4, 145.6, 27.9];
+    x.beginPath(); for (let i = 0; i < est.length; i += 2) x[i ? 'lineTo' : 'moveTo'](...P(est[i], est[i + 1])); x.closePath(); x.fill();
+    x.shadowBlur = 0;
+
+    // regalos al pie del árbol
+    const muestra = (c.regalos && c.regalos.length ? c.regalos : [{ envoltura: 0 }, { envoltura: 3 }, { envoltura: 2 }]).slice(-9);
+    const anchos = muestra.map((_, i) => [120, 96, 140][(i * 7) % 3]);
+    const totalW = anchos.reduce((a, b) => a + b, 0) + (muestra.length - 1) * 10;
+    let gx = W / 2 - Math.min(totalW, W - 80) / 2; const pisoY = oy + 318 * s;
+    const esc2 = Math.min(1, (W - 80) / totalW);
+    muestra.forEach((r, i) => {
+      const v = ENV[r.envoltura] || ENV[0]; const w = anchos[i] * esc2, h = w * .82;
+      const gy = pisoY - h;
+      x.fillStyle = v.c; x.fillRect(gx, gy, w, h);
+      x.fillStyle = 'rgba(0,0,0,.16)'; x.fillRect(gx, gy + h - 14, w, 14);
+      x.fillStyle = v.l; x.fillRect(gx + w * .41, gy, w * .18, h);
+      x.fillStyle = v.c; x.filter = 'brightness(1.12)'; x.fillRect(gx - w * .07, gy - h * .26, w * 1.14, h * .3); x.filter = 'none';
+      x.fillStyle = v.l; x.fillRect(gx + w * .42, gy - h * .26, w * .16, h * .3);
+      x.strokeStyle = v.l; x.lineWidth = w * .07;
+      x.beginPath(); x.ellipse(gx + w * .34, gy - h * .36, w * .14, w * .09, -.4, 0, 7); x.stroke();
+      x.beginPath(); x.ellipse(gx + w * .66, gy - h * .36, w * .14, w * .09, .4, 0, 7); x.stroke();
+      gx += w + 10 * esc2;
+    });
+
+    // pie
+    x.textAlign = 'center';
+    if (tipo === 'invitar') {
+      x.font = F(700, 52); x.fillStyle = '#55e6d1';
+      x.fillText('👇 Toca el enlace 👇', W / 2, 1600);
+      x.font = F(500, 34, 'DM Sans'); x.fillStyle = '#9aa8bf';
+      x.fillText(enlaceCorto(c.id), W / 2, 1660);
+    } else {
+      x.font = F(700, 50); x.fillStyle = '#55e6d1';
+      x.fillText('Haz la tuya gratis', W / 2, 1600);
+      x.font = F(500, 34, 'DM Sans'); x.fillStyle = '#9aa8bf';
+      x.fillText(base().replace(/^https?:\/\//, ''), W / 2, 1660);
+    }
+    x.fillStyle = 'rgba(255,255,255,.08)'; x.fillRect(240, 1740, 600, 2);
+    x.font = F(600, 32); x.fillStyle = '#f4f7ff';
+    x.fillText(`Hecho por CAOS Systems · ${CFG.usuarioRedes}`, W / 2, 1810);
+
+    return new Promise((ok) => cv.toBlob(ok, 'image/png'));
+  }
+
+  async function comprimirFoto(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = url; });
+      let max = DEMO ? 800 : 1280, q = .82, blob;
+      for (let intento = 0; intento < 4; intento++) {
+        const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+        const cv = document.createElement('canvas');
+        cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k);
+        const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(img, 0, 0, cv.width, cv.height);
+        blob = await new Promise((ok) => cv.toBlob(ok, 'image/jpeg', q));
+        if (blob && blob.size < (DEMO ? 350e3 : 1.4e6)) break;
+        max *= .8; q -= .1;
+      }
+      return blob;
+    } catch { throw new Error('No pude leer esa foto. Prueba con otra (JPG o PNG).'); }
+    finally { URL.revokeObjectURL(url); }
+  }
+
+  /* =========================================================
+     Pantallas
+     ========================================================= */
+  async function render() {
+    clearInterval(reloj);
+    document.querySelectorAll('.velo').forEach((v) => v.remove());
+    const p = new URLSearchParams(location.search);
+    const id = (p.get('c') || '').trim().toLowerCase();
+    $('#topLink').style.display = '';
+    if (id) return vistaCajita(id);
+    if (p.has('entrar')) return vistaEntrar();
+    return vistaInicio();
+  }
+
+  /* ----- Inicio ----- */
+  function vistaInicio() {
+    $('#topLink').style.display = 'none';
+    document.title = 'Cajita 🎁 Déjame un regalo · por CAOS Systems';
+    const lista = mias.todas();
+    const ejemplo = [0, 3, 2, 5, 1, 4, 0, 2].map((e) => ({ envoltura: e }));
+    app.innerHTML = `
+      <section class="center" style="margin-top:14px">
+        <span class="pill">🎄 Gratis · Se abre el 25 de diciembre</span>
+        <h1>Que tus amigos te <span class="grad">llenen la cajita</span> 🎁</h1>
+        <p class="sub">Comparte tu enlace y te dejan mensajes y fotos. Nadie puede verlos, ni tú, hasta Navidad.</p>
+        ${escenaHTML(ejemplo, ejemplo.length)}
+      </section>
+
+      <section class="card" id="crear">
+        <h2>Haz tu cajita</h2>
+        <p class="muted small" style="margin-top:4px">Sin registro, sin contraseña. Listo en 5 segundos.</p>
+        <form id="fCrear" autocomplete="off">
+          <label for="nombre">¿Cómo te llamas?</label>
+          <input class="input" id="nombre" maxlength="40" placeholder="Ej. Pao, Luis, La familia Ortiz" required>
+          <div class="error" id="eCrear"></div>
+          <button class="btn btn-main btn-block" style="margin-top:10px">Crear mi cajita 🎁</button>
+        </form>
+        <p class="center small muted" style="margin-top:14px">¿Ya tienes una? <a class="btn-link" href="?entrar" data-nav>Entra con tu código</a></p>
+      </section>
+
+      ${lista.length ? `
+      <section class="card">
+        <h3>Tus cajitas en este celular</h3>
+        <div class="botones" style="margin-top:12px">
+          ${lista.map((c) => `<a class="btn btn-sec btn-block" href="?c=${esc(c.id)}" data-nav>🎁 La cajita de ${esc(c.nombre)}</a>`).join('')}
+        </div>
+      </section>` : ''}
+
+      <section class="card">
+        <h2>Así funciona</h2>
+        <div class="pasos" style="margin-top:16px">
+          <div class="paso"><span class="n">🎁</span><div><h3>Haz tu cajita</h3><p class="muted small">Solo escribe tu nombre. Te damos tu enlace y una llave secreta.</p></div></div>
+          <div class="paso"><span class="n">📲</span><div><h3>Compártela</h3><p class="muted small">Mándala por WhatsApp o súbela a tus historias con la imagen que te hacemos.</p></div></div>
+          <div class="paso"><span class="n">💌</span><div><h3>Te dejan regalos</h3><p class="muted small">Mensajes y fotos, con su nombre o en secreto. Tú solo ves cuántos llevas.</p></div></div>
+          <div class="paso"><span class="n">🎄</span><div><h3>Ábrelos en Navidad</h3><p class="muted small">El 25 de diciembre desenvuelves cada uno. Nadie más puede leerlos.</p></div></div>
+        </div>
+      </section>`;
+
+    $('#fCrear').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button'); const err = $('#eCrear');
+      err.textContent = ''; btn.disabled = true; btn.textContent = 'Envolviendo…';
+      try {
+        const nombre = $('#nombre').value.trim();
+        const r = await api('crear_cajita', { p_nombre: nombre });
+        mias.guardar({ id: r.id, codigo: r.codigo, nombre });
+        sessionStorage.setItem('cajita-nueva', r.id);
+        ir('?c=' + r.id);
+      } catch (ex) { err.textContent = ex.message; btn.disabled = false; btn.textContent = 'Crear mi cajita 🎁'; }
+    });
+  }
+
+  /* ----- Entrar con código ----- */
+  function vistaEntrar() {
+    document.title = 'Entrar a mi cajita · Cajita';
+    app.innerHTML = `
+      <section class="card" style="margin-top:30px">
+        <h2>Entra a tu cajita 🔑</h2>
+        <p class="muted small" style="margin-top:6px">Escribe el código que te dimos cuando la creaste. Se ve así: <b>K7QM-3XPA</b></p>
+        <form id="fEntrar" autocomplete="off">
+          <label for="codigo">Tu código</label>
+          <input class="input codigo" id="codigo" maxlength="12" placeholder="XXXX-XXXX" autocapitalize="characters" required style="font-size:24px">
+          <div class="error" id="eEntrar"></div>
+          <button class="btn btn-main btn-block" style="margin-top:10px">Entrar</button>
+        </form>
+      </section>`;
+    $('#codigo').focus();
+    $('#fEntrar').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button'); const err = $('#eEntrar');
+      err.textContent = ''; btn.disabled = true;
+      try {
+        const limpio = $('#codigo').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        const codigo = limpio.slice(0, 4) + '-' + limpio.slice(4);
+        const c = await api('abrir_cajita', { p_codigo: codigo });
+        mias.guardar({ id: c.id, codigo, nombre: c.nombre });
+        ir('?c=' + c.id);
+      } catch (ex) { err.textContent = ex.message; btn.disabled = false; }
+    });
+  }
+
+  /* ----- Una cajita (visitante o dueño) ----- */
+  async function vistaCajita(id) {
+    app.innerHTML = `<div class="cargando">${regaloHTML(0)}Abriendo la cajita…</div>`;
+    const mia = mias.de(id);
+    let c, esDueno = false;
+    try {
+      if (mia) {
+        c = await api('abrir_cajita', { p_codigo: mia.codigo }).catch((ex) => {
+          if (/código no existe/.test(ex.message)) mias.quitar(id); // código viejo o cajita borrada
+          return null;
+        });
+        esDueno = !!(c && c.id === id);
+      }
+      if (!esDueno) c = await api('ver_cajita', { p_id: id });
+    } catch (ex) {
+      app.innerHTML = `<section class="card center" style="margin-top:40px"><h2>Uy 😕</h2><p class="muted" style="margin:8px 0 16px">${esc(ex.message)}</p><button class="btn btn-sec" onclick="location.reload()">Reintentar</button></section>`;
+      return;
+    }
+    if (!c) {
+      app.innerHTML = `
+        <section class="card center" style="margin-top:40px">
+          <div style="font-size:54px">🫥</div>
+          <h2 style="margin-top:6px">Esta cajita no existe</h2>
+          <p class="muted" style="margin:8px 0 18px">Revisa que el enlace esté completo. O mejor, haz la tuya.</p>
+          <a class="btn btn-main" href="./" data-nav>Crear mi cajita 🎁</a>
+        </section>`;
+      return;
+    }
+    const desfase = new Date(c.ahora).getTime() - Date.now();
+    if (esDueno) vistaDueno(c, mia, desfase); else vistaVisitante(c, desfase);
+  }
+
+  function bloqueCuenta(c) {
+    if (c.abierta) return '';
+    return `<p class="center small muted" style="margin-top:18px">Se abre el <b style="color:var(--text)">${fechaBonita(c.abre_en)}</b> · faltan</p><div class="cuenta" id="cuenta"></div>`;
+  }
+
+  function vistaVisitante(c, desfase, nuevo = false) {
+    document.title = `La cajita de ${c.nombre} 🎁`;
+    app.innerHTML = `
+      <section class="center" style="margin-top:14px">
+        <span class="pill">${c.total} ${plural(c.total, 'regalo', 'regalos')} bajo el árbol</span>
+        <h1>La cajita de <span class="grad">${esc(c.nombre)}</span></h1>
+        <p class="sub">${c.abierta ? `¡Ya es Navidad! Lo que dejes le llega de inmediato.` : `Déjale un mensaje o una foto. Lo verá hasta el ${fechaBonita(c.abre_en)}.`}</p>
+        ${escenaHTML(c.regalos, c.total, nuevo)}
+        ${bloqueCuenta(c)}
+      </section>
+      <section class="botones">
+        <button class="btn btn-rojo btn-block" id="bDejar" style="min-height:58px;font-size:18px">Dejar un regalo 🎁</button>
+      </section>
+      <section class="card center">
+        <h3>¿Tú también quieres regalos?</h3>
+        <p class="muted small" style="margin:6px 0 14px">Haz tu propia cajita gratis y compártela con tus amigos.</p>
+        <a class="btn btn-main btn-block" href="./" data-nav>Crear mi cajita</a>
+        <p class="small muted" style="margin-top:12px">¿Es tuya? <a class="btn-link" href="?entrar" data-nav>Entra con tu código</a></p>
+      </section>`;
+    if (!c.abierta) iniciarCuenta($('#cuenta'), c.abre_en, desfase, () => vistaCajita(c.id));
+    $('#bDejar').addEventListener('click', () => formularioRegalo(c, desfase));
+  }
+
+  function formularioRegalo(c, desfase) {
+    let foto = null;
+    const v = ventana(`
+      <div class="ventana-top"><h2>Regalo para ${esc(c.nombre)}</h2><button class="cerrar" data-cerrar aria-label="Cerrar">✕</button></div>
+      <form id="fRegalo" autocomplete="off">
+        <label for="rMsg">Tu mensaje</label>
+        <textarea class="input" id="rMsg" maxlength="600" placeholder="Escríbele algo bonito, un recuerdo, un chiste local… 💌" required></textarea>
+        <div class="contador"><span id="rCont">0</span>/600</div>
+
+        <label>Una foto <span class="opc">(opcional)</span></label>
+        <div id="rFotoZona">
+          <label class="subir-foto">📷 Agregar foto<input type="file" accept="image/*" id="rFoto"></label>
+        </div>
+
+        <label>Elige la envoltura</label>
+        <div class="envolturas">
+          ${ENV.map((e, i) => `<label title="${e.n}"><input type="radio" name="env" value="${i}" ${i === 0 ? 'checked' : ''}><span class="op">${regaloHTML(i)}</span></label>`).join('')}
+        </div>
+
+        <label for="rDe">¿De parte de quién? <span class="opc">(déjalo vacío y será secreto 🤫)</span></label>
+        <input class="input" id="rDe" maxlength="40" placeholder="Tu nombre">
+
+        <div class="error" id="eRegalo"></div>
+        <button class="btn btn-rojo btn-block" style="margin-top:14px;min-height:56px">Poner bajo el árbol 🎄</button>
+        <p class="center small muted" style="margin-top:10px">Solo ${esc(c.nombre)} podrá verlo${c.abierta ? '' : `, y hasta el ${fechaBonita(c.abre_en)}`}.</p>
+      </form>`);
+    const el = v.el;
+    const msg = $('#rMsg', el);
+    msg.addEventListener('input', () => { $('#rCont', el).textContent = msg.value.length; });
+    setTimeout(() => msg.focus(), 300);
+
+    const zona = $('#rFotoZona', el);
+    const pintarFoto = () => {
+      if (!foto) {
+        zona.innerHTML = `<label class="subir-foto">📷 Agregar foto<input type="file" accept="image/*" id="rFoto"></label>`;
+      } else {
+        zona.innerHTML = `<div class="foto-prev"><img alt="Tu foto"><button type="button" class="cerrar" aria-label="Quitar foto">✕</button></div>`;
+        $('img', zona).src = URL.createObjectURL(foto);
+        $('button', zona).addEventListener('click', () => { foto = null; pintarFoto(); });
+      }
+      const inp = $('#rFoto', zona);
+      inp && inp.addEventListener('change', async () => {
+        const f = inp.files[0]; if (!f) return;
+        $('#eRegalo', el).textContent = '';
+        zona.innerHTML = `<div class="subir-foto">⏳ Preparando foto…</div>`;
+        try { foto = await comprimirFoto(f); } catch (ex) { foto = null; $('#eRegalo', el).textContent = ex.message; }
+        pintarFoto();
+      });
+    };
+    pintarFoto();
+
+    $('#fRegalo', el).addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button.btn-rojo'); const err = $('#eRegalo', el);
+      err.textContent = ''; btn.disabled = true; btn.textContent = foto ? 'Subiendo foto…' : 'Envolviendo…';
+      try {
+        const nombreFoto = foto ? await subirFoto(foto) : null;
+        btn.textContent = 'Envolviendo…';
+        const env = +el.querySelector('input[name=env]:checked').value;
+        const r = await api('dejar_regalo', { p_id: c.id, p_de: $('#rDe', el).value, p_mensaje: msg.value, p_foto: nombreFoto, p_envoltura: env });
+        v.cerrar();
+        c.total = r.total; c.regalos = [...c.regalos, { envoltura: env }];
+        vistaVisitante(c, desfase, true);
+        scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(() => { confeti(); listo(c); }, 900);
+      } catch (ex) { err.textContent = ex.message; btn.disabled = false; btn.textContent = 'Poner bajo el árbol 🎄'; }
+    });
+  }
+
+  function listo(c) {
+    ventana(`
+      <div class="center">
+        <div style="font-size:60px">🎉</div>
+        <h2 style="margin-top:6px">¡Tu regalo ya está bajo el árbol!</h2>
+        <p class="muted" style="margin:8px 0 20px">${esc(c.nombre)} lo abrirá ${c.abierta ? 'en cuanto entre' : `el ${fechaBonita(c.abre_en)}`}.</p>
+        <div class="botones">
+          <a class="btn btn-main btn-block" href="./" data-nav data-cerrar>Ahora haz tu cajita 🎁</a>
+          <button class="btn btn-sec btn-block" data-cerrar>Dejar otro regalo</button>
+        </div>
+      </div>`);
+  }
+
+  /* ----- Vista del dueño ----- */
+  function vistaDueno(c, mia, desfase) {
+    document.title = `Tu cajita, ${c.nombre} 🎁`;
+    const recien = sessionStorage.getItem('cajita-nueva') === c.id;
+    sessionStorage.removeItem('cajita-nueva');
+    const codigo = mia ? mia.codigo : '';
+    const enlace = enlaceCajita(c.id);
+
+    app.innerHTML = `
+      ${recien ? `
+      <section class="card aviso">
+        <h3>🔑 Guarda tu código secreto</h3>
+        <p class="small" style="margin:6px 0 12px;color:#e9dcc0">Es la llave de tu cajita. Con él la abres desde cualquier celular. <b>Tómale captura de pantalla.</b></p>
+        <div class="codigo">${esc(codigo)}</div>
+        <button class="btn btn-sec btn-block" id="bCopCod" style="margin-top:12px;min-height:44px">Copiar código</button>
+      </section>` : ''}
+
+      <section class="center" style="margin-top:${recien ? 22 : 14}px">
+        <span class="pill">${c.total} ${plural(c.total, 'regalo', 'regalos')} bajo tu árbol</span>
+        <h1>${c.abierta ? '¡Feliz Navidad' : 'Tu cajita'}, <span class="grad">${esc(c.nombre)}</span>${c.abierta ? '!' : ''}</h1>
+        <p class="sub">${c.abierta
+          ? (c.total ? 'Llegó el día. Ya puedes abrir tus regalos 🎄' : 'Llegó el día… pero tu árbol sigue vacío. ¡Compártela y que te dejen algo!')
+          : (c.total ? 'Están envueltos hasta Navidad. ¡Que no pare!' : 'Todavía está vacía. Compártela para que te empiecen a llegar regalos.')}</p>
+        ${escenaHTML(c.regalos, c.total)}
+        ${bloqueCuenta(c)}
+      </section>
+
+      ${c.abierta && c.total ? `<section><button class="btn btn-rojo btn-block" id="bAbrir" style="min-height:62px;font-size:19px">Abrir mis regalos 🎁</button></section>` : ''}
+
+      <section class="card">
+        <h2>${c.abierta ? 'Que te sigan llegando' : 'Compártela'}</h2>
+        <p class="muted small" style="margin:4px 0 14px">Entre más la compartas, más regalos te llegan.</p>
+        <div class="botones">
+          <a class="btn btn-wa btn-block" href="${esc(waHref(textoInvitacion(c)))}" target="_blank" rel="noopener">Mandar por WhatsApp</a>
+          <button class="btn btn-main btn-block" id="bHist">Imagen para mis historias 📲</button>
+          <div class="copiable"><div class="valor">${esc(enlace)}</div><button class="btn btn-sec" id="bCopEnl">Copiar</button></div>
+        </div>
+        <p class="small muted" style="margin-top:10px">💡 En Instagram sube la imagen y agrega el sticker de <b>Enlace</b> con tu link.</p>
+      </section>
+
+      ${c.abierta && c.total ? `
+      <section class="card center">
+        <h3>Presume tu árbol</h3>
+        <p class="muted small" style="margin:6px 0 14px">Una imagen con cuántos regalos te dejaron, lista para historias.</p>
+        <button class="btn btn-sec btn-block" id="bPresumir">Crear imagen "Me dejaron ${c.total} ${plural(c.total, 'regalo', 'regalos')}" ✨</button>
+      </section>` : ''}
+
+      ${!recien && codigo ? `
+      <section class="card">
+        <details>
+          <summary style="cursor:pointer;font-weight:700">🔑 Ver mi código secreto</summary>
+          <p class="small muted" style="margin:8px 0">Con él abres tu cajita desde otro celular. No se lo des a nadie.</p>
+          <div class="codigo">${esc(codigo)}</div>
+          <button class="btn btn-sec btn-block" id="bCopCod" style="margin-top:12px;min-height:44px">Copiar código</button>
+          <p class="center" style="margin-top:12px"><button class="btn-link small" id="bOlvidar" style="color:var(--muted)">Quitar esta cajita de este celular</button></p>
+        </details>
+      </section>` : ''}
+
+      <section class="center small muted"><a class="btn-link" href="${esc(enlace)}" id="bVisitante">Ver cómo la ven tus amigos</a></section>`;
+
+    if (!c.abierta) iniciarCuenta($('#cuenta'), c.abre_en, desfase, () => { confeti(); vistaCajita(c.id); });
+    const on = (sel, fn) => { const b = $(sel); b && b.addEventListener('click', fn); };
+    on('#bCopCod', () => copiar(codigo, 'Código copiado 🔑'));
+    on('#bCopEnl', () => copiar(enlace, 'Enlace copiado 🔗'));
+    on('#bHist', async (e) => {
+      const b = e.currentTarget; b.disabled = true; b.textContent = 'Creando imagen…';
+      try { await compartirImagen(await imagenHistoria('invitar', c), `mi-cajita-${c.id}.png`, textoInvitacion(c)); }
+      finally { b.disabled = false; b.textContent = 'Imagen para mis historias 📲'; }
+    });
+    on('#bPresumir', async (e) => {
+      const b = e.currentTarget; const t = b.textContent; b.disabled = true; b.textContent = 'Creando imagen…';
+      try { await compartirImagen(await imagenHistoria('presumir', c), `mis-regalos-${c.id}.png`, `🎄 ¡Me dejaron ${c.total} regalos en mi Cajita! Haz la tuya gratis 👉 ${base()}`); }
+      finally { b.disabled = false; b.textContent = t; }
+    });
+    on('#bAbrir', () => abrirRegalos(c, mia));
+    on('#bOlvidar', () => {
+      if (!confirm('¿Quitar esta cajita de este celular? Podrás volver a entrar con tu código.')) return;
+      mias.quitar(c.id); ir('./');
+    });
+    on('#bVisitante', (e) => {
+      e.preventDefault();
+      vistaVisitante({ ...c, regalos: c.regalos.map((r) => ({ envoltura: r.envoltura })) }, desfase);
+      $('#bDejar').outerHTML = `<p class="center small muted">Así ven tu cajita tus amigos. <a class="btn-link" href="?c=${esc(c.id)}" data-nav>Volver a mi vista</a></p>`;
+      scrollTo(0, 0);
+    });
+  }
+
+  /* ----- Abrir regalos ----- */
+  function abrirRegalos(c, mia) {
+    const ya = abiertos.get(c.id);
+    const pinta = () => {
+      const pend = c.regalos.filter((r) => !ya.has(r.id)).length;
+      app.innerHTML = `
+        <section class="center" style="margin-top:14px">
+          <span class="pill">${pend ? `${pend} sin abrir` : 'Abriste todos 🎉'}</span>
+          <h1>Tus regalos</h1>
+          <p class="sub">Toca uno para desenvolverlo.</p>
+        </section>
+        <section class="mesa">
+          ${c.regalos.map((r, i) => `
+            <button data-i="${i}" class="${ya.has(r.id) ? 'abierto' : ''}" aria-label="Regalo ${i + 1}">
+              ${regaloHTML(r.envoltura)}
+              <span class="etq">${ya.has(r.id) ? esc(r.de || 'Secreto 🤫') : '¿De quién será?'}</span>
+            </button>`).join('')}
+        </section>
+        <section class="botones">
+          <a class="btn btn-sec btn-block" href="?c=${esc(c.id)}" data-nav>Volver a mi árbol</a>
+        </section>`;
+      app.querySelectorAll('.mesa button').forEach((b) => b.addEventListener('click', () => abrirUno(+b.dataset.i, b)));
+    };
+    const abrirUno = (i, boton) => {
+      const r = c.regalos[i];
+      const mostrar = () => {
+        abiertos.add(c.id, r.id); ya.add(r.id);
+        const foto = fotoUrl(r.foto);
+        const sig = c.regalos.findIndex((x, j) => j !== i && !ya.has(x.id));
+        const v = ventana(`
+          <div class="carta">
+            <div class="de">${r.de ? 'De: ' + esc(r.de) : 'De: alguien que te quiere 🤫'}</div>
+            <div class="texto">${esc(r.mensaje)}</div>
+            ${foto ? `<img alt="Foto del regalo" id="cFoto">` : ''}
+          </div>
+          <div class="botones" style="margin-top:16px">
+            ${sig >= 0 ? `<button class="btn btn-rojo btn-block" id="bSig">Abrir el siguiente 🎁</button>` : ''}
+            <button class="btn btn-sec btn-block" data-cerrar>Cerrar</button>
+            <button class="btn-link small" id="bOcultar" style="color:var(--muted);justify-self:center">Esconder este regalo</button>
+          </div>`, pinta);
+        if (foto) $('#cFoto', v.el).src = foto;
+        if (sig < 0) confeti();
+        const bs = $('#bSig', v.el);
+        bs && bs.addEventListener('click', () => {
+          v.el.remove();
+          pinta();
+          const nb = app.querySelector(`.mesa button[data-i="${sig}"]`);
+          nb && nb.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          abrirUno(sig, nb);
+        });
+        $('#bOcultar', v.el).addEventListener('click', async () => {
+          if (!confirm('¿Esconder este regalo? Ya no aparecerá en tu cajita.')) return;
+          try {
+            const nuevo = await api('ocultar_regalo', { p_codigo: mia.codigo, p_regalo: r.id });
+            Object.assign(c, nuevo); v.cerrar(); aviso('Regalo escondido');
+          } catch (ex) { aviso(ex.message); }
+        });
+      };
+      const g = boton && $('.gift', boton);
+      if (g && !ya.has(r.id) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        g.classList.add('abriendo'); setTimeout(mostrar, 1300);
+      } else mostrar();
+    };
+    pinta();
+    scrollTo(0, 0);
+  }
+
+  /* =========================================================
+     Marca CAOS, pie, modo demo y nieve
+     ========================================================= */
+  const waCaos = `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent('Hola, vi la Cajita y me interesa un sistema para mi negocio.')}`;
+  $('#caos').innerHTML = `
+    <img src="../imagen/Caos.jpeg" alt="CAOS Systems" onerror="this.remove()">
+    <h3>Cajita es un regalo de <span class="grad">CAOS Systems</span></h3>
+    <p class="muted small" style="margin-top:6px">Hacemos páginas y sistemas a la medida para negocios. Si esto te gustó, imagina lo que podemos hacer por el tuyo.</p>
+    <div class="redes">
+      <a class="btn btn-sec" href="${esc(CFG.tiktok)}" target="_blank" rel="noopener">TikTok ${esc(CFG.usuarioRedes)}</a>
+      <a class="btn btn-wa" href="${esc(waCaos)}" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-sec" href="${esc(CFG.sitio)}" target="_blank" rel="noopener">Conócenos</a>
+    </div>`;
+  $('#pie').innerHTML = `Hecho con 💛 por <a href="${esc(CFG.sitio)}" target="_blank" rel="noopener">CAOS Systems</a> · Gratis para todos`;
+
+  if (DEMO) {
+    $('#demo').innerHTML = `<div class="demo">🧪 Modo demo: todo se guarda solo en este navegador.<button id="bAdelantar">Adelantar a Navidad</button></div>`;
+    $('#bAdelantar').addEventListener('click', () => { demo.adelantar(); aviso('¡Ya es Navidad! (solo en la demo)'); render(); });
+  }
+
+  (function nieve() {
+    const cv = $('#nieve'); const x = cv.getContext('2d');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let W, H, copos;
+    const medir = () => {
+      W = cv.width = innerWidth; H = cv.height = innerHeight;
+      copos = Array.from({ length: Math.min(90, Math.round(W / 12)) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: .8 + Math.random() * 2.4, v: .3 + Math.random() * .9, o: Math.random() * 6 }));
+    };
+    medir(); addEventListener('resize', medir);
+    const paso = (t) => {
+      x.clearRect(0, 0, W, H); x.fillStyle = 'rgba(255,255,255,.75)';
+      for (const c of copos) {
+        c.y += c.v; c.x += Math.sin(t / 1600 + c.o) * .35;
+        if (c.y > H + 5) { c.y = -5; c.x = Math.random() * W; }
+        x.beginPath(); x.arc(c.x, c.y, c.r, 0, 7); x.fill();
+      }
+      requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  })();
+
+  render();
+})();
+</script>
+</body>
+</html>
