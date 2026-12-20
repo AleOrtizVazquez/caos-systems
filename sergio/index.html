@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Feliz cumpleaños, Sergio 🎂</title>
+<meta property="og:title" content="Feliz cumpleaños, Sergio 🎂">
+<meta property="og:description" content="Una canción de tu papá para tus 38 años. Dale play. ❤️">
+<meta property="og:image" content="https://caos-systems.vercel.app/sergio/portada.png">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:hidden}
+body{min-height:100vh;font-family:"DM Sans",sans-serif;color:#f7ecdf;text-align:center;padding:30px 18px 44px;
+background:radial-gradient(ellipse 620px 460px at 50% 18%,#3d2348 0,transparent 70%),
+           radial-gradient(ellipse 500px 400px at 50% 100%,#3a1f2a 0,transparent 70%),#140c17}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1}
+.sello{display:inline-block;border:1.5px solid #f0c36a;color:#f0c36a;font-weight:700;font-size:12px;letter-spacing:3px;padding:6px 14px;border-radius:99px}
+svg.pastel{width:min(290px,78vw);display:block;margin:14px auto 0}
+.llama{transform-box:fill-box;transform-origin:50% 100%;animation:baila 1.1s ease-in-out infinite alternate}
+.llama:nth-of-type(2){animation-delay:.35s}
+@keyframes baila{from{transform:scale(1,1) rotate(-4deg)}to{transform:scale(.88,1.12) rotate(4deg)}}
+.brillo{animation:late 2.2s ease-in-out infinite}
+@keyframes late{50%{opacity:.35}}
+h1{font:700 clamp(40px,11vw,78px)/1.02 "Playfair Display",serif;margin-top:10px;
+background:linear-gradient(180deg,#ffe7b0,#e9a94b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#d9c3d6;font-size:17px;margin-top:10px}
+.player{max-width:520px;height:190px;margin:26px auto 0;border-radius:16px;overflow:hidden;border:1px solid #5a3b5e;background:#1c2350;box-shadow:0 10px 40px #0008}
+.player iframe{display:block;width:100%;height:250px;margin-top:-52px;border:0}
+.dale{color:#b99bb4;font-size:14px;margin-top:10px}
+.carta{max-width:560px;margin:30px auto 0;background:#fbf3e6;color:#3b2a22;border-radius:18px;padding:26px 24px 22px;text-align:left;
+box-shadow:0 12px 40px #0009;transform:rotate(-.6deg)}
+.carta p{font:italic 500 18px/1.6 "Playfair Display",serif;margin-bottom:12px}
+.carta .firma{text-align:right;font-style:normal;font-weight:700;color:#a0452e}
+.familia{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:26px}
+.familia span{background:#2a1a2e;border:1px solid #4d3252;border-radius:99px;padding:8px 16px;font-weight:600;color:#f0d9a8}
+.letra{max-width:560px;margin:28px auto 0;text-align:left;background:#1f1424;border:1px solid #3d2a44;border-radius:16px;padding:6px 20px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;color:#f0c36a;list-style:none}
+summary::-webkit-details-marker{display:none}
+.letra p{margin:0 0 14px;line-height:1.55;color:#eadbe6}
+.letra b{color:#f0c36a;font-size:13px;letter-spacing:1px}
+.letra i{color:#a990a5}
+footer{margin-top:32px;color:#9a8297;font-size:14px}
+</style>
+</head>
+<body>
+<canvas id="confeti"></canvas>
+<main>
+<span class="sello">38 AÑOS · 1988 – 2026</span>
+
+<svg class="pastel" viewBox="0 0 300 250" aria-label="Pastel de cumpleaños con velas 3 y 8">
+  <ellipse cx="150" cy="236" rx="128" ry="10" fill="#000" opacity=".35"/>
+  <ellipse cx="150" cy="226" rx="118" ry="14" fill="#e8d6c4"/>
+  <!-- piso de abajo -->
+  <rect x="48" y="160" width="204" height="64" rx="12" fill="#b8486a"/>
+  <path d="M48 172q17 16 34 0t34 0t34 0t34 0t34 0t34 0v-6H48z" fill="#fbe7d4"/>
+  <circle cx="80" cy="200" r="4" fill="#f0c36a"/><circle cx="120" cy="205" r="4" fill="#f0c36a"/><circle cx="160" cy="200" r="4" fill="#f0c36a"/><circle cx="200" cy="205" r="4" fill="#f0c36a"/><circle cx="235" cy="200" r="4" fill="#f0c36a"/>
+  <!-- piso de arriba -->
+  <rect x="78" y="110" width="144" height="54" rx="12" fill="#7b3b8c"/>
+  <path d="M78 122q12 13 24 0t24 0t24 0t24 0t24 0t24 0v-6H78z" fill="#fbe7d4"/>
+  <!-- velas -->
+  <text x="112" y="108" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="62" fill="#f0c36a" stroke="#c98a2b" stroke-width="1.5">3</text>
+  <text x="152" y="108" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="62" fill="#f0c36a" stroke="#c98a2b" stroke-width="1.5">8</text>
+  <defs><radialGradient id="luz"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs>
+  <circle class="brillo" cx="129" cy="42" r="22" fill="url(#luz)"/>
+  <circle class="brillo" cx="169" cy="42" r="22" fill="url(#luz)"/>
+  <path d="M129 52v12M169 52v12" stroke="#3b2a22" stroke-width="2.5" stroke-linecap="round"/>
+  <path class="llama" d="M129 30q-8 12 0 22q8-10 0-22z" fill="#ffb43a"/>
+  <path class="llama" d="M169 30q-8 12 0 22q8-10 0-22z" fill="#ffb43a"/>
+  <!-- corazones -->
+  <path d="M30 70c0-8 11-8 11 0c0-8 11-8 11 0c0 8-11 14-11 14s-11-6-11-14z" fill="#e85d7a" opacity=".8"/>
+  <path d="M250 50c0-6 8-6 8 0c0-6 8-6 8 0c0 6-8 10-8 10s-8-4-8-10z" fill="#f0c36a" opacity=".8"/>
+</svg>
+
+<h1>Feliz cumpleaños,<br>Sergio</h1>
+<p class="sub">Una canción de tu papá, para ti</p>
+
+<div class="player">
+  <iframe src="https://suno.com/embed/3bd057f8-9384-4671-9cc0-6410f1466e55" title="Feliz cumpleaños, Sergio" allow="autoplay; encrypted-media"></iframe>
+</div>
+<p class="dale">▶ Dale play y súbele el volumen</p>
+
+<div class="carta">
+  <p>Naciste en el 88 y fuiste la razón para casarme. Desde ese día fui el padre más orgulloso del mundo.</p>
+  <p>Sé que no pude darte la familia que querías, y que pasé mucho tiempo lejos. Pero mírate ahora: formaste una familia hermosa, con tu esposa y mis dos nietos, Renata y Emiliano.</p>
+  <p>Sin darnos cuenta pasó el tiempo, y hoy cumples 38 años.</p>
+  <p class="firma">Te quiero, hijo. Feliz cumpleaños.<br>— Tu papá ❤️</p>
+</div>
+
+<div class="familia"><span>👨‍👩‍👧‍👦 Tu familia</span><span>🌸 Renata</span><span>⭐ Emiliano</span></div>
+
+<details class="letra">
+<summary>📜 Ver la letra ▾</summary>
+<p><b>VERSO 1</b><br>En el ochenta y ocho la vida me sonrió,<br>llegaste tú, Sergio, y todo se encendió.<br>Por ti dije "acepto", por ti me fui a casar,<br>el padre más orgulloso, no lo puedo ocultar.</p>
+<p><b>VERSO 2</b><br>Creciste, y no pude darte la familia que querías,<br>la casa con los dos que en silencio me pedías.<br>Mucho tiempo alejado, lejos de tu mamá,<br>pero en cada amanecer, mi alma estaba allá.</p>
+<p><b>CORO</b><br>Y sin darnos cuenta el tiempo pasó,<br>hoy cumples treinta y ocho y aquí estoy yo,<br>para decirte lo que siente mi corazón:<br>te quiero, Sergio, eres mi bendición.<br>¡Feliz cumpleaños! Que Dios te dé lo mejor,<br>hoy y siempre, hijo, eres mi orgullo mayor.</p>
+<p><b>VERSO 3</b><br>Creciste y formaste una familia bonita,<br>tu esposa a tu lado, compañera bendita,<br>y Dios me regaló dos luces de verdad:<br>Renata y Emiliano, mi felicidad.</p>
+<p><b>PUENTE</b><br>Tú lograste lo que yo no supe hacer,<br>un hogar completo, lleno de querer.<br>Hoy te miro, Sergio, y me pongo a llorar:<br>eres el hombre que yo quise ser.</p>
+<p><b>CORO FINAL</b><br>Y sin darnos cuenta el tiempo pasó,<br>hoy cumples treinta y ocho y aquí estoy yo,<br>para decirte lo que siente mi corazón:<br>te quiero, Sergio, eres mi bendición.<br>¡Feliz cumpleaños! Que Dios te dé lo mejor,<br>hoy y siempre, hijo… te quiero.</p>
+<p><i>Feliz cumpleaños, Sergio… mi hijo.</i></p>
+</details>
+
+<footer>Con todo mi amor, tu papá 🎂</footer>
+</main>
+
+<script>
+  // Confeti suave que cae despacio
+  (function () {
+    var c = document.getElementById('confeti'), x = c.getContext('2d'), W, H, P = [];
+    var col = ['#f0c36a', '#e85d7a', '#b07bd0', '#fbe7d4', '#ffb43a'];
+    function tam() { W = c.width = innerWidth; H = c.height = innerHeight; }
+    tam(); addEventListener('resize', tam);
+    for (var k = 0; k < 70; k++) P.push({ x: Math.random() * W, y: Math.random() * H, r: 3 + Math.random() * 4, v: .4 + Math.random() * .9, a: Math.random() * 6, g: (Math.random() - .5) * .06, c: col[k % col.length] });
+    (function paso() {
+      x.clearRect(0, 0, W, H);
+      P.forEach(function (p) {
+        p.y += p.v; p.a += p.g; p.x += Math.sin(p.a) * .5;
+        if (p.y > H + 10) { p.y = -10; p.x = Math.random() * W; }
+        x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.globalAlpha = .75; x.fillStyle = p.c;
+        x.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); x.restore();
+      });
+      requestAnimationFrame(paso);
+    })();
+  })();
+</script>
+</body>
+</html>
